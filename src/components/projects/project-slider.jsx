@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
+import useDragScroll from '../../hooks/use-drag-scroll';
 import ProjectCard from './project-card';
+import SliderPagination from './slider-pagination';
 
 const GAP = 12;
 
@@ -37,7 +36,24 @@ const SLIDE_SX = {
 };
 
 /**
- * ProjectSlider 컴포넌트 - 가로 슬라이드 목록
+ * 각 페이지가 시작하는 스크롤 위치 목록을 계산한다.
+ * @param {HTMLElement} track - 스크롤 영역
+ * @returns {number[]} 페이지별 scrollLeft
+ */
+function getPageOffsets(track) {
+  const max = track.scrollWidth - track.clientWidth;
+  const [first, second] = track.children;
+  if (max <= 1 || !second) return [0];
+  const step = second.offsetLeft - first.offsetLeft;
+  const style = getComputedStyle(track);
+  const inner = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const perPage = Math.max(1, Math.round((inner + GAP) / step));
+  const count = Math.ceil(track.children.length / perPage);
+  return Array.from({ length: count }, (_, page) => Math.min(page * perPage * step, max));
+}
+
+/**
+ * ProjectSlider 컴포넌트 - 가로 슬라이드 목록 (스와이프 / 마우스 드래그 / 점 페이지네이션)
  * 스와이프는 브라우저 기본 스크롤(scroll-snap)을 사용해 가볍게 동작한다.
  *
  * Props:
@@ -48,32 +64,41 @@ const SLIDE_SX = {
  */
 export default function ProjectSlider({ projects }) {
   const trackRef = useRef(null);
-  const [edges, setEdges] = useState({ canPrev: false, canNext: false });
+  const [pages, setPages] = useState({ count: 1, active: 0 });
+  const { isDragging, dragHandlers } = useDragScroll(trackRef);
 
-  const updateEdges = useCallback(() => {
+  const updatePages = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
-    const canPrev = track.scrollLeft > 1;
-    const canNext = track.scrollLeft + track.clientWidth < track.scrollWidth - 1;
+    const offsets = getPageOffsets(track);
+    const distances = offsets.map((offset) => Math.abs(offset - track.scrollLeft));
+    const active = distances.indexOf(Math.min(...distances));
     // 값이 같으면 이전 객체를 돌려줘 스크롤 중 불필요한 렌더링을 막는다.
-    setEdges((prev) =>
-      prev.canPrev === canPrev && prev.canNext === canNext ? prev : { canPrev, canNext },
+    setPages((prev) =>
+      prev.count === offsets.length && prev.active === active
+        ? prev
+        : { count: offsets.length, active },
     );
   }, []);
 
   useEffect(() => {
-    const observer = new ResizeObserver(updateEdges);
+    const observer = new ResizeObserver(updatePages);
     observer.observe(trackRef.current);
     return () => observer.disconnect();
-  }, [projects.length, updateEdges]);
+  }, [projects.length, updatePages]);
 
-  /** 보이는 화면만큼 이동 */
-  const move = (direction) => {
+  const goToPage = (page) => {
     const track = trackRef.current;
-    track.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' });
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({
+      left: getPageOffsets(track)[page],
+      behavior: isReduced ? 'auto' : 'smooth',
+    });
   };
 
-  const hasOverflow = edges.canPrev || edges.canNext;
+  const hasPages = pages.count > 1;
+  let cursor = 'auto';
+  if (hasPages) cursor = isDragging ? 'grabbing' : 'grab';
 
   return (
     <Box role="region" aria-roledescription="carousel" aria-label="프로젝트 슬라이드">
@@ -81,8 +106,11 @@ export default function ProjectSlider({ projects }) {
         ref={trackRef}
         component="ul"
         tabIndex={0}
-        onScroll={updateEdges}
+        onScroll={updatePages}
+        {...dragHandlers}
         sx={{
+          // 카드의 offsetLeft 기준
+          position: 'relative',
           display: 'flex',
           // 카드가 화면보다 적으면 가운데 정렬
           justifyContent: 'safe center',
@@ -98,6 +126,9 @@ export default function ProjectSlider({ projects }) {
           scrollPaddingInline: '8px',
           scrollbarWidth: 'none',
           '&::-webkit-scrollbar': { display: 'none' },
+          cursor,
+          // 마우스로 끌 때 글자가 선택되지 않도록 함
+          userSelect: hasPages ? 'none' : 'auto',
         }}
       >
         {projects.map((project) => (
@@ -107,15 +138,8 @@ export default function ProjectSlider({ projects }) {
         ))}
       </Box>
 
-      {hasOverflow && (
-        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
-          <IconButton aria-label="이전 프로젝트" onClick={() => move(-1)} disabled={!edges.canPrev}>
-            <ChevronLeftIcon />
-          </IconButton>
-          <IconButton aria-label="다음 프로젝트" onClick={() => move(1)} disabled={!edges.canNext}>
-            <ChevronRightIcon />
-          </IconButton>
-        </Box>
+      {hasPages && (
+        <SliderPagination count={pages.count} active={pages.active} onSelect={goToPage} />
       )}
     </Box>
   );
