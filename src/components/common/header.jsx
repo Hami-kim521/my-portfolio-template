@@ -19,7 +19,9 @@ const TABS = [
  */
 export default function Header() {
   const { pathname } = useLocation();
-  const current = TABS.some((tab) => tab.to === pathname) ? pathname : false;
+  // 하위 경로(/projects/1)에서도 상위 탭을 선택 상태로 표시
+  const section = `/${pathname.split('/')[1]}`;
+  const current = TABS.some((tab) => tab.to === section) ? section : false;
 
   return (
     <AppBar
