@@ -22,8 +22,7 @@ const MOBILE_COUNT = 2;
 
 const slideWidth = (count) => `calc((100% - ${GAP * (count - 1)}px) / ${count})`;
 
-/** 좁은 영역(홈 섹션)에서는 maxVisible 로 카드 수를 제한한다. */
-const getSlideSx = (maxVisible) => ({
+const SLIDE_SX = {
   display: 'flex',
   flexShrink: 0,
   minWidth: 0,
@@ -32,10 +31,10 @@ const getSlideSx = (maxVisible) => ({
   ...Object.fromEntries(
     VISIBLE_COUNTS.map(([minWidth, count]) => [
       `@media (min-width: ${minWidth}px)`,
-      { width: slideWidth(Math.min(count, maxVisible)) },
+      { width: slideWidth(count) },
     ]),
   ),
-});
+};
 
 /**
  * ProjectSlider 컴포넌트 - 가로 슬라이드 목록
@@ -43,14 +42,11 @@ const getSlideSx = (maxVisible) => ({
  *
  * Props:
  * @param {Array} projects - 프로젝트 목록 [Required]
- * @param {number} maxVisible - 한 번에 보이는 최대 카드 수 [Optional, 기본값: 6]
- * @param {number} eagerCount - 썸네일을 즉시 로딩할 카드 수 [Optional, 기본값: 2]
  *
  * Example usage:
  * <ProjectSlider projects={projects} />
  */
-export default function ProjectSlider({ projects, maxVisible = 6, eagerCount = MOBILE_COUNT }) {
-  const slideSx = getSlideSx(maxVisible);
+export default function ProjectSlider({ projects }) {
   const trackRef = useRef(null);
   const [edges, setEdges] = useState({ canPrev: false, canNext: false });
 
@@ -104,9 +100,9 @@ export default function ProjectSlider({ projects, maxVisible = 6, eagerCount = M
           '&::-webkit-scrollbar': { display: 'none' },
         }}
       >
-        {projects.map((project, index) => (
-          <Box component="li" key={project.id} sx={slideSx}>
-            <ProjectCard project={project} isEager={index < eagerCount} />
+        {projects.map((project) => (
+          <Box component="li" key={project.id} sx={SLIDE_SX}>
+            <ProjectCard project={project} />
           </Box>
         ))}
       </Box>

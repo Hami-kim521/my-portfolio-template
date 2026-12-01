@@ -6,20 +6,19 @@ import ProjectActions from './project-actions';
 import ProjectThumbnail from './project-thumbnail';
 import TechStack from './tech-stack';
 
-/** 한 줄을 넘으면 말줄임표로 표시 */
-const ONE_LINE = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
+/** 글자를 자르지 않고 단어 단위로 줄바꿈 (아주 긴 단어만 중간에서 나눔) */
+const FULL_TEXT = { wordBreak: 'keep-all', overflowWrap: 'anywhere', lineHeight: 1.4 };
 
 /**
  * ProjectCard 컴포넌트 - 슬라이드에 들어가는 프로젝트 썸네일 카드
  *
  * Props:
  * @param {object} project - 프로젝트 데이터 [Required]
- * @param {boolean} isEager - 썸네일 즉시 로딩 [Optional, 기본값: false]
  *
  * Example usage:
  * <ProjectCard project={project} />
  */
-export default function ProjectCard({ project, isEager = false }) {
+export default function ProjectCard({ project }) {
   return (
     <Card
       component="article"
@@ -47,12 +46,12 @@ export default function ProjectCard({ project, isEager = false }) {
         },
       }}
     >
-      <ProjectThumbnail url={project.thumbnail_url} title={project.title} isEager={isEager} />
+      <ProjectThumbnail url={project.thumbnail_url} title={project.title} />
       <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 1, p: 1.25 }}>
-        <Box component="h3" title={project.title} sx={{ ...ONE_LINE, m: 0, fontSize: 15 }}>
+        <Box component="h3" sx={{ ...FULL_TEXT, m: 0, fontSize: 15 }}>
           {project.title}
         </Box>
-        <Box component="p" title={project.description} sx={{ ...ONE_LINE, m: 0, fontSize: 13 }}>
+        <Box component="p" sx={{ ...FULL_TEXT, m: 0, fontSize: 13 }}>
           {project.description}
         </Box>
         <TechStack items={project.tech_stack} />

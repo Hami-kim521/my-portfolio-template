@@ -15,8 +15,8 @@ import LoadErrorBoundary from './load-error-boundary';
  */
 export default function PageLayout() {
   const { pathname } = useLocation();
-  // 프로젝트 슬라이드는 카드 5~6개가 들어가도록 넓게 사용
-  const maxWidth = pathname === '/projects' ? 'xl' : 'md';
+  // / 와 /projects 는 같은 홈 화면이므로 다시 그리지 않도록 같은 key 를 사용
+  const pageKey = pathname === '/projects' ? '/' : pathname;
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -31,8 +31,8 @@ export default function PageLayout() {
           py: { xs: 2, md: 4 },
         }}
       >
-        <Container maxWidth={maxWidth} sx={{ py: 4, px: { xs: 2, md: 3 } }}>
-          <LoadErrorBoundary key={pathname}>
+        <Container maxWidth="md" sx={{ py: 4, px: { xs: 2, md: 3 } }}>
+          <LoadErrorBoundary key={pageKey}>
             <Suspense fallback={<ProjectStatus isLoading />}>
               <Outlet />
             </Suspense>
