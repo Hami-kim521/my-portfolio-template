@@ -11,6 +11,7 @@ import CardContent from '@mui/material/CardContent';
  * @param {string} description - 섹션 설명 텍스트 [Required]
  * @param {boolean} isHighlight - 오렌지 배경 강조 여부 [Optional, 기본값: false]
  * @param {boolean} isAlt - 보조 배경색 사용 여부 [Optional, 기본값: false]
+ * @param {React.ReactNode} children - 설명 아래에 넣을 추가 내용 [Optional]
  *
  * Example usage:
  * <SectionCard title="Hero" description="설명" isHighlight />
@@ -21,6 +22,7 @@ export default function SectionCard({
   description,
   isHighlight = false,
   isAlt = false,
+  children,
 }) {
   let bgcolor = 'var(--color-bg-primary)';
   if (isAlt) bgcolor = 'var(--color-bg-secondary)';
@@ -69,6 +71,7 @@ export default function SectionCard({
         >
           {description}
         </Box>
+        {children}
       </CardContent>
     </Card>
   );
