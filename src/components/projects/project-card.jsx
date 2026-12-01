@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 
 import Contribution from './contribution';
+import FitText from './fit-text';
 import ProjectActions from './project-actions';
 import ProjectThumbnail from './project-thumbnail';
 import TechStack from './tech-stack';
@@ -47,9 +48,12 @@ export default function ProjectCard({ project }) {
       }}
     >
       <ProjectThumbnail url={project.thumbnail_url} title={project.title} />
-      <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 1, p: 1.25 }}>
-        <Box component="h3" sx={{ ...FULL_TEXT, m: 0, fontSize: 15 }}>
-          {project.title}
+      <Box
+        sx={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 1, p: { xs: 0.75, sm: 1.25 } }}
+      >
+        {/* 프로젝트명은 항상 한 줄 (높이를 고정해 카드끼리 줄을 맞춤) */}
+        <Box component="h3" sx={{ m: 0, fontSize: 15, lineHeight: '22px', height: 22 }}>
+          <FitText>{project.title}</FitText>
         </Box>
         <Box component="p" sx={{ ...FULL_TEXT, m: 0, fontSize: 13 }}>
           {project.description}

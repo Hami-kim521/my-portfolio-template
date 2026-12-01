@@ -6,6 +6,7 @@ import Card from '@mui/material/Card';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 import Contribution from '../components/projects/contribution';
+import FitText from '../components/projects/fit-text';
 import ProjectActions from '../components/projects/project-actions';
 import ProjectStatus from '../components/projects/project-status';
 import ProjectThumbnail from '../components/projects/project-thumbnail';
@@ -62,7 +63,7 @@ export default function ProjectDetailPage() {
               color: 'var(--color-text-secondary)',
             }}
           >
-            {project.title}
+            <FitText>{project.title}</FitText>
           </Box>
           <Box component="p" sx={{ m: 0, textAlign: 'center', lineHeight: 1.6 }}>
             {project.description}
