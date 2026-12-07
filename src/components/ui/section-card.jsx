@@ -9,7 +9,7 @@ import CardContent from '@mui/material/CardContent';
  * @param {string} id - 섹션 id [Optional]
  * @param {string} title - 섹션 제목 [Required]
  * @param {string} description - 섹션 설명 텍스트 [Required]
- * @param {boolean} isHighlight - 오렌지 배경 강조 여부 [Optional, 기본값: false]
+ * @param {boolean} isHighlight - 파스텔(피치) 배경 강조 여부 [Optional, 기본값: false]
  * @param {boolean} isAlt - 보조 배경색 사용 여부 [Optional, 기본값: false]
  * @param {React.ReactNode} children - 설명 아래에 넣을 추가 내용 [Optional]
  *
@@ -26,7 +26,7 @@ export default function SectionCard({
 }) {
   let bgcolor = 'var(--color-bg-primary)';
   if (isAlt) bgcolor = 'var(--color-bg-secondary)';
-  if (isHighlight) bgcolor = 'var(--color-primary)';
+  if (isHighlight) bgcolor = 'var(--color-pastel-peach)';
 
   return (
     <Card
@@ -57,7 +57,7 @@ export default function SectionCard({
             mb: 2,
             fontSize: { xs: '1.5rem', md: isHighlight ? '2.5rem' : '2rem' },
             lineHeight: 1.3,
-            color: isHighlight ? '#FFFFFF' : 'var(--color-text-secondary)',
+            color: isHighlight ? 'var(--color-ink)' : 'var(--color-text-secondary)',
           }}
         >
           {title}
@@ -68,7 +68,7 @@ export default function SectionCard({
             m: 0,
             fontSize: { xs: '1rem', md: '1.1rem' },
             lineHeight: 1.6,
-            color: isHighlight ? '#FFFFFF' : 'var(--color-text-primary)',
+            color: isHighlight ? 'var(--color-ink)' : 'var(--color-text-primary)',
           }}
         >
           {description}

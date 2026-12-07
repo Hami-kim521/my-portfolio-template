@@ -1,18 +1,153 @@
-import SectionCard from '../ui/section-card';
+import { Link as RouterLink } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
 
 /**
- * HeroSection 컴포넌트 - Home 페이지의 Hero 섹션
+ * 히어로에 들어가는 문구 - 소개 내용이 정해지면 여기만 고치면 된다.
+ * (현재 값은 임시 문구)
+ */
+const HERO_CONTENT = {
+  eyebrow: 'PORTFOLIO',
+  name: '김하미',
+  tagline: '아이디어를 직접 만들고 배포하는 개발자',
+  description: '여기에 나를 한두 문장으로 소개하는 글이 들어갑니다.',
+};
+
+/** 파스텔 배경 위 글자색 (다크모드에서도 항상 어두운 잉크색) */
+const INK = 'var(--color-ink)';
+
+/** 연락처 섹션으로 부드럽게 이동 (모션 줄이기 설정이면 즉시 이동) */
+function scrollToContact() {
+  const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document
+    .getElementById('contact')
+    ?.scrollIntoView({ behavior: isReduced ? 'auto' : 'smooth' });
+}
+
+/**
+ * HeroSection 컴포넌트 - Home 첫 화면
+ * 이름 + 한 줄 정체성 + 버튼 2개로 "누구이고 무엇을 하는 사람인지"를 한 화면에 전달한다.
  *
  * Example usage:
  * <HeroSection />
  */
 export default function HeroSection() {
+  const { eyebrow, name, tagline, description } = HERO_CONTENT;
+
   return (
-    <SectionCard
+    <Box
+      component="section"
       id="hero"
-      title="Hero"
-      description="여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다."
-      isHighlight
-    />
+      aria-labelledby="hero-title"
+      sx={{
+        bgcolor: 'var(--color-pastel-peach)',
+        borderRadius: 2,
+        borderTop: '2px solid var(--color-primary)',
+        minHeight: { xs: 480, md: 'calc(100vh - 160px)' },
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        px: { xs: 3, md: 8 },
+        py: { xs: 6, md: 10 },
+        overflow: 'hidden',
+        scrollMarginTop: { xs: 120, sm: 76 },
+      }}
+    >
+      <Box
+        component="p"
+        sx={{
+          m: 0,
+          mb: 2,
+          fontSize: 14,
+          fontWeight: 700,
+          letterSpacing: '0.2em',
+          color: INK,
+        }}
+      >
+        {eyebrow}
+      </Box>
+
+      {/* 이름은 화면 폭에 맞춰 크게 (모바일 3.5rem ~ 데스크톱 9rem) */}
+      <Box
+        component="h1"
+        id="hero-title"
+        sx={{
+          m: 0,
+          fontSize: 'clamp(3.5rem, 12vw, 9rem)',
+          fontWeight: 800,
+          lineHeight: 1,
+          letterSpacing: '-0.03em',
+          color: INK,
+          wordBreak: 'keep-all',
+        }}
+      >
+        {name}
+      </Box>
+
+      <Box
+        component="p"
+        sx={{
+          m: 0,
+          mt: 3,
+          fontSize: { xs: '1.375rem', md: '2rem' },
+          fontWeight: 700,
+          lineHeight: 1.35,
+          color: INK,
+          wordBreak: 'keep-all',
+        }}
+      >
+        {tagline}
+      </Box>
+
+      <Box
+        component="p"
+        sx={{
+          m: 0,
+          mt: 2,
+          maxWidth: 560,
+          fontSize: { xs: '1rem', md: '1.125rem' },
+          lineHeight: 1.7,
+          color: INK,
+          wordBreak: 'keep-all',
+        }}
+      >
+        {description}
+      </Box>
+
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 5 }}>
+        <Button
+          component={RouterLink}
+          to="/projects"
+          variant="contained"
+          size="large"
+          sx={{
+            bgcolor: INK,
+            color: '#FAF8F4',
+            fontWeight: 700,
+            px: 4,
+            boxShadow: 'none',
+            '&:hover': { bgcolor: '#3A3A42', boxShadow: 'none' },
+          }}
+        >
+          프로젝트 보기
+        </Button>
+        <Button
+          variant="outlined"
+          size="large"
+          onClick={scrollToContact}
+          sx={{
+            color: INK,
+            borderColor: INK,
+            borderWidth: 2,
+            fontWeight: 700,
+            px: 4,
+            '&:hover': { borderWidth: 2, borderColor: INK, bgcolor: 'rgba(31,31,35,0.08)' },
+          }}
+        >
+          연락하기
+        </Button>
+      </Stack>
+    </Box>
   );
 }

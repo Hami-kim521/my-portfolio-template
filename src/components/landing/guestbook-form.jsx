@@ -251,10 +251,10 @@ export default function GuestbookForm({ onSubmit }) {
             disabled={isSubmitting || !values.name.trim() || !values.email.trim() || !values.message.trim()}
             sx={{
               px: 4,
-              bgcolor: 'var(--color-primary)',
-              color: '#FFFFFF',
+              bgcolor: 'var(--color-button-primary)',
+              color: 'var(--color-button-text)',
               boxShadow: 'none',
-              '&:hover': { bgcolor: 'var(--color-primary-dark)', boxShadow: 'none' },
+              '&:hover': { bgcolor: 'var(--color-button-hover)', boxShadow: 'none' },
             }}
           >
             {isSubmitting ? '등록 중...' : '남기기'}

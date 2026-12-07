@@ -1,28 +1,36 @@
-/* 컬러 팔레트 디자인 시스템.md 의 CSS 변수 */
+/* 컬러 팔레트 디자인 시스템: 모노톤(잉크+종이) 70% + 파스텔 30%, 주황은 작은 포인트만 */
 :root {
-  /* Primary Colors */
+  /* Mono */
+  --color-ink: #1F1F23;     /* 파스텔 배경 위 글자 (다크모드에서도 고정) */
+  --color-paper: #FAF8F4;
+
+  /* Pastel (배경, 카드, 일러스트용 - 글자는 항상 --color-ink) */
+  --color-pastel-peach: #FFD9C7;
+  --color-pastel-mint: #CDEBDD;
+  --color-pastel-lavender: #DCD6F7;
+
+  /* Accent (링크 hover, 라인, 포커스 등 작은 포인트) */
   --color-primary: #FC6112;
   --color-primary-light: #FF8A4D;
   --color-primary-dark: #D94E08;
 
-  /* Secondary Colors */
-  --color-secondary: #1E1E3F;
+  --color-secondary: #1F1F23;
   --color-accent: #FC6112;
 
   /* Background Colors */
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F5F5F7;
+  --color-bg-primary: #FAF8F4;
+  --color-bg-secondary: #F1EEE7;
 
   /* Text Colors */
-  --color-text-primary: #222222;
-  --color-text-secondary: #1E1E3F;
-  --color-text-muted: #8A8A94;
+  --color-text-primary: #1F1F23;
+  --color-text-secondary: #1F1F23;
+  --color-text-muted: #6B6B73;
 
   /* Border Colors */
-  --color-border: #D9D9DE;
+  --color-border: #DDD8CE;
 
   /* Warm Colors (Contact 섹션) */
-  --color-warm-bg: #FFF3E3;
+  --color-warm-bg: #FFE9DE;
   --color-accent-yellow: #FFB938;
 
   /* 방명록 메모지 색상 */
@@ -36,10 +44,11 @@
   --color-note-8: #FFEFA8;
 
   /* Interactive Colors */
-  --color-button-primary: #1E1E3F;
-  --color-button-hover: #34345E;
-  --color-link: #222222;
-  --color-link-hover: #FC6112;
+  --color-button-primary: #1F1F23;
+  --color-button-hover: #3A3A42;
+  --color-button-text: #FAF8F4;
+  --color-link: #1F1F23;
+  --color-link-hover: #D94E08;
 
   color-scheme: light dark;
 }
@@ -50,18 +59,18 @@
     --color-primary-light: #FF9A5C;
     --color-primary-dark: #FC6112;
 
-    --color-secondary: #E6E6F5;
+    --color-secondary: #F2F0EA;
 
-    --color-bg-primary: #12121F;
-    --color-bg-secondary: #1C1C2E;
+    --color-bg-primary: #17171A;
+    --color-bg-secondary: #1F1F24;
 
-    --color-text-primary: #F2F2F5;
+    --color-text-primary: #F2F0EA;
     --color-text-secondary: #FFFFFF;
-    --color-text-muted: #9A9AA8;
+    --color-text-muted: #A3A3AD;
 
-    --color-border: #33334A;
+    --color-border: #34343B;
 
-    --color-warm-bg: #2A2118;
+    --color-warm-bg: #2A2320;
     --color-accent-yellow: #FFC857;
 
     --color-note-1: #3A3220;
@@ -73,16 +82,17 @@
     --color-note-7: #382F22;
     --color-note-8: #403818;
 
-    --color-button-primary: #FC6112;
-    --color-button-hover: #FF7A30;
-    --color-link: #F2F2F5;
+    --color-button-primary: #F2F0EA;
+    --color-button-hover: #FFFFFF;
+    --color-button-text: #1F1F23;
+    --color-link: #F2F0EA;
     --color-link-hover: #FF7A30;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --color-text-muted: #5A5A66;
+    --color-text-muted: #4A4A52;
   }
 }
 
@@ -99,6 +109,8 @@ html, body {
   min-height: 100vh;
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
 /* Root 앱 컨테이너 설정 */
