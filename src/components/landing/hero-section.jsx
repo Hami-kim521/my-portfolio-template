@@ -14,8 +14,9 @@ const HERO_CONTENT = {
   description: '여기에 나를 한두 문장으로 소개하는 글이 들어갑니다.',
 };
 
-/** 파스텔 배경 위 글자색 (다크모드에서도 항상 어두운 잉크색) */
+/** 포레스트 그린 배경 위 색 (라이트/다크 모드와 무관하게 고정) */
 const INK = 'var(--color-ink)';
+const CREAM = 'var(--color-cream)';
 
 /** 연락처 섹션으로 부드럽게 이동 (모션 줄이기 설정이면 즉시 이동) */
 function scrollToContact() {
@@ -41,7 +42,7 @@ export default function HeroSection() {
       id="hero"
       aria-labelledby="hero-title"
       sx={{
-        bgcolor: 'var(--color-pastel-peach)',
+        bgcolor: 'var(--color-forest)',
         borderRadius: 2,
         borderTop: '2px solid var(--color-primary)',
         minHeight: { xs: 480, md: 'calc(100vh - 160px)' },
@@ -62,7 +63,7 @@ export default function HeroSection() {
           fontSize: 14,
           fontWeight: 700,
           letterSpacing: '0.2em',
-          color: INK,
+          color: 'var(--color-green-light)',
         }}
       >
         {eyebrow}
@@ -78,7 +79,7 @@ export default function HeroSection() {
           fontWeight: 800,
           lineHeight: 1,
           letterSpacing: '-0.03em',
-          color: INK,
+          color: CREAM,
           wordBreak: 'keep-all',
         }}
       >
@@ -93,7 +94,7 @@ export default function HeroSection() {
           fontSize: { xs: '1.375rem', md: '2rem' },
           fontWeight: 700,
           lineHeight: 1.35,
-          color: INK,
+          color: CREAM,
           wordBreak: 'keep-all',
         }}
       >
@@ -108,7 +109,7 @@ export default function HeroSection() {
           maxWidth: 560,
           fontSize: { xs: '1rem', md: '1.125rem' },
           lineHeight: 1.7,
-          color: INK,
+          color: CREAM,
           wordBreak: 'keep-all',
         }}
       >
@@ -122,12 +123,12 @@ export default function HeroSection() {
           variant="contained"
           size="large"
           sx={{
-            bgcolor: INK,
-            color: '#FAF8F4',
+            bgcolor: CREAM,
+            color: INK,
             fontWeight: 700,
             px: 4,
             boxShadow: 'none',
-            '&:hover': { bgcolor: '#3A3A42', boxShadow: 'none' },
+            '&:hover': { bgcolor: '#FFFFFF', boxShadow: 'none' },
           }}
         >
           프로젝트 보기
@@ -137,12 +138,12 @@ export default function HeroSection() {
           size="large"
           onClick={scrollToContact}
           sx={{
-            color: INK,
-            borderColor: INK,
+            color: CREAM,
+            borderColor: CREAM,
             borderWidth: 2,
             fontWeight: 700,
             px: 4,
-            '&:hover': { borderWidth: 2, borderColor: INK, bgcolor: 'rgba(31,31,35,0.08)' },
+            '&:hover': { borderWidth: 2, borderColor: CREAM, bgcolor: 'rgba(243,237,222,0.12)' },
           }}
         >
           연락하기

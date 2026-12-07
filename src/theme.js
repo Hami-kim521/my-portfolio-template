@@ -3,8 +3,8 @@ import { createTheme } from '@mui/material/styles';
 /** 색상은 index.css 의 CSS 변수(컬러 팔레트 디자인 시스템)를 참조합니다. */
 const theme = createTheme({
   palette: {
-    primary: { main: '#FC6112', light: '#FF8A4D', dark: '#D94E08' },
-    secondary: { main: '#1F1F23' },
+    primary: { main: '#4E8A4A', light: '#8FC57E', dark: '#2F5D3A' },
+    secondary: { main: '#1A1A1A' },
   },
   typography: {
     fontFamily:
