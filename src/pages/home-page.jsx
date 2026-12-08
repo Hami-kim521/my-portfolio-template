@@ -8,9 +8,15 @@ import HeroSection from '../components/landing/hero-section';
 import ProjectsSection from '../components/landing/projects-section';
 import SkillTreeSection from '../components/landing/skill-tree-section';
 
+/** 메뉴 주소 -> 스크롤할 섹션 id (없으면 맨 위) */
+const SECTION_BY_PATH = {
+  '/about': 'about-me',
+  '/projects': 'projects',
+};
+
 /**
- * HomePage - Hero / About Me / Skill Tree / Projects / Contact 5개 섹션
- * 주소가 /projects 이면 Projects 섹션으로, / 이면 맨 위로 스크롤한다.
+ * HomePage - Hero / About Me / Skills / Projects / Contact 5개 섹션을 한 페이지에 모두 보여 준다.
+ * 메뉴를 누르면 주소(/, /about, /projects)에 맞는 섹션으로 스크롤한다.
  */
 export default function HomePage() {
   // key 는 같은 메뉴를 다시 눌러도 바뀌므로 매번 스크롤된다.
@@ -19,8 +25,9 @@ export default function HomePage() {
   useEffect(() => {
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = isReduced ? 'auto' : 'smooth';
-    if (pathname === '/projects') {
-      document.getElementById('projects')?.scrollIntoView({ behavior });
+    const sectionId = SECTION_BY_PATH[pathname];
+    if (sectionId) {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior });
     } else {
       window.scrollTo({ top: 0, behavior });
     }
