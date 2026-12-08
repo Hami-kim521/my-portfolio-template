@@ -30,7 +30,6 @@ export default function Header() {
       sx={{
         bgcolor: 'var(--color-bg-primary)',
         color: 'var(--color-text-primary)',
-        borderBottom: '1px solid var(--color-border)',
         borderTop: '2px solid var(--color-primary)',
       }}
     >
@@ -57,7 +56,7 @@ export default function Header() {
           <Tabs
             value={current}
             aria-label="메인 메뉴"
-            slotProps={{ indicator: { sx: { bgcolor: 'var(--color-primary)', height: 3 } } }}
+            slotProps={{ indicator: { sx: { display: 'none' } } }}
           >
             {TABS.map(({ label, to }) => (
               <Tab
@@ -70,7 +69,7 @@ export default function Header() {
                   color: 'var(--color-text-primary)',
                   fontWeight: 600,
                   '&:hover': { color: 'var(--color-link-hover)' },
-                  '&.Mui-selected': { color: 'var(--color-text-secondary)' },
+                  '&.Mui-selected': { color: 'var(--color-link-hover)', fontWeight: 700 },
                 }}
               />
             ))}
