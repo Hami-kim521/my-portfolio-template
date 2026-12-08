@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="귀여운 캐릭터 프로필 이미지">
+  <rect width="200" height="200" fill="#E4EBD3"/>
+  <!-- 몸 -->
+  <path d="M40 200c0-38 26-62 60-62s60 24 60 62z" fill="#2F5D3A"/>
+  <!-- 새싹 -->
+  <path d="M100 38c0-14 6-22 18-26-1 14-7 23-18 26z" fill="#4E8A4A"/>
+  <path d="M100 38c0-12-5-19-15-22 0 12 5 20 15 22z" fill="#8FC57E"/>
+  <rect x="98" y="36" width="4" height="14" rx="2" fill="#2F5D3A"/>
+  <!-- 얼굴 -->
+  <circle cx="100" cy="98" r="52" fill="#FFE9D2"/>
+  <!-- 머리카락 -->
+  <path d="M48 96c0-34 22-50 52-50s52 16 52 50c-10-18-26-26-52-26S58 78 48 96z" fill="#3B2A20"/>
+  <!-- 눈 -->
+  <circle cx="80" cy="102" r="6" fill="#1A1A1A"/>
+  <circle cx="120" cy="102" r="6" fill="#1A1A1A"/>
+  <circle cx="82" cy="100" r="2" fill="#fff"/>
+  <circle cx="122" cy="100" r="2" fill="#fff"/>
+  <!-- 볼터치 -->
+  <ellipse cx="68" cy="116" rx="9" ry="6" fill="#FFB8A8" opacity=".7"/>
+  <ellipse cx="132" cy="116" rx="9" ry="6" fill="#FFB8A8" opacity=".7"/>
+  <!-- 입 -->
+  <path d="M90 118q10 12 20 0" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
