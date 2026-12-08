@@ -30,7 +30,6 @@ export default function AboutPage() {
       ...prev,
       {
         id: Math.max(0, ...prev.map((s) => s.id)) + 1,
-        icon: 'code',
         name,
         level: 0,
         category,

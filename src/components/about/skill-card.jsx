@@ -7,14 +7,14 @@ import SkillIcon from './skill-icon';
  * SkillCard 컴포넌트 - 아이콘 + 기술명 카드 (호버/터치 시 설명 툴팁)
  *
  * Props:
- * @param {object} skill - { icon, name, description } [Required]
+ * @param {object} skill - { name, description } [Required]
  * @param {string} color - 카테고리 색 [Required]
  *
  * Example usage:
  * <SkillCard skill={skill} color="#4E8A4A" />
  */
 export default function SkillCard({ skill, color }) {
-  const { icon, name, description } = skill;
+  const { name, description } = skill;
 
   return (
     <Tooltip title={description || name} enterTouchDelay={0} arrow placement="top">
@@ -36,7 +36,7 @@ export default function SkillCard({ skill, color }) {
           '&:hover, &:focus-visible': { borderColor: color, outline: 'none' },
         }}
       >
-        <SkillIcon name={icon} sx={{ color, fontSize: 28 }} />
+        <SkillIcon name={name} />
         {name}
       </Box>
     </Tooltip>
