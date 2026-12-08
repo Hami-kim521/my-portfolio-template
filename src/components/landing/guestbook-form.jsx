@@ -90,6 +90,8 @@ export default function GuestbookForm({ onSubmit }) {
     }
   };
 
+  const isFormComplete = Boolean(values.name.trim() && values.email.trim() && values.message.trim());
+
   const fieldSx = {
     '& .MuiOutlinedInput-root': {
       bgcolor: 'var(--color-bg-primary)',
@@ -149,7 +151,11 @@ export default function GuestbookForm({ onSubmit }) {
             onChange={(_, next) => next && setEmoji(next)}
             aria-label="이모지 선택"
             size="small"
-            sx={{ flexWrap: 'wrap', gap: 0.5 }}
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: 'repeat(4, 1fr)', sm: 'repeat(8, 1fr)' },
+              gap: 0.5,
+            }}
           >
             {EMOJIS.map((item) => (
               <ToggleButton
@@ -244,11 +250,20 @@ export default function GuestbookForm({ onSubmit }) {
           </Grid>
         )}
 
-        <Grid size={12} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Grid
+          size={12}
+          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 2 }}
+        >
+          {/* 버튼이 꺼져 있는 이유를 알려 준다. */}
+          {!isFormComplete && !isSubmitting && (
+            <Box component="span" sx={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
+              이름, 이메일, 남기고 싶은 말을 모두 입력하면 남길 수 있어요.
+            </Box>
+          )}
           <Button
             type="submit"
             variant="contained"
-            disabled={isSubmitting || !values.name.trim() || !values.email.trim() || !values.message.trim()}
+            disabled={isSubmitting || !isFormComplete}
             sx={{
               px: 4,
               bgcolor: 'var(--color-button-primary)',

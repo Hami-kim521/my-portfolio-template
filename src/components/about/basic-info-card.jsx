@@ -54,7 +54,7 @@ function BasicInfoCard({ info }) {
 
         <Box sx={{ minWidth: 0, textAlign: { xs: 'center', sm: 'left' } }}>
           <Box
-            component="h2"
+            component="h3"
             sx={{ m: 0, mb: 2, fontSize: { xs: '1.75rem', md: '2.25rem' }, lineHeight: 1.2 }}
           >
             {info.name}

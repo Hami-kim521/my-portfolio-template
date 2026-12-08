@@ -5,23 +5,46 @@ import Container from '@mui/material/Container';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 
+import useActiveSection from '../../hooks/use-active-section';
+
 const TABS = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
   { label: 'Projects', to: '/projects' },
 ];
 
+/** 홈 화면의 주소들 - 이 주소에서는 스크롤 위치에 따라 선택된 메뉴가 바뀐다. */
+const HOME_PATHS = ['/', '/about', '/projects'];
+
+/** 섹션 id -> 선택할 메뉴 (false 는 해당하는 메뉴가 없음) */
+const TAB_BY_SECTION = {
+  hero: '/',
+  'about-me': '/about',
+  'skill-tree': '/about',
+  projects: '/projects',
+  contact: false,
+};
+const SECTION_IDS = Object.keys(TAB_BY_SECTION);
+
 /**
  * Header 컴포넌트 - 로고와 Home / About Me / Projects 탭 네비게이션
+ * 메뉴를 누르면 해당 섹션으로 이동하고, 스크롤하면 지금 보는 섹션의 메뉴가 선택된다.
  *
  * Example usage:
  * <Header />
  */
 export default function Header() {
   const { pathname } = useLocation();
+  const isHome = HOME_PATHS.includes(pathname);
+  const activeSectionId = useActiveSection(SECTION_IDS, isHome);
+
   // 하위 경로(/projects/1)에서도 상위 탭을 선택 상태로 표시
   const section = `/${pathname.split('/')[1]}`;
-  const current = TABS.some((tab) => tab.to === section) ? section : false;
+  let current = TABS.some((tab) => tab.to === section) ? section : false;
+  // 홈에서는 지금 보고 있는 섹션을 따른다. (아직 모르면 주소 기준)
+  if (activeSectionId && activeSectionId in TAB_BY_SECTION) {
+    current = TAB_BY_SECTION[activeSectionId];
+  }
 
   return (
     <AppBar
@@ -37,7 +60,7 @@ export default function Header() {
         <Box
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
+            flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
           }}
@@ -57,6 +80,7 @@ export default function Header() {
             value={current}
             aria-label="메인 메뉴"
             slotProps={{ indicator: { sx: { display: 'none' } } }}
+            sx={{ ml: { xs: -1.25, sm: 0 } }}
           >
             {TABS.map(({ label, to }) => (
               <Tab
@@ -66,8 +90,13 @@ export default function Header() {
                 component={RouterLink}
                 to={to}
                 sx={{
+                  minWidth: 0,
+                  px: { xs: 1.25, sm: 2 },
+                  textTransform: 'none',
+                  fontSize: { xs: '0.9375rem', sm: '1rem' },
                   color: 'var(--color-text-primary)',
                   fontWeight: 600,
+                  transition: 'color 0.15s ease-out',
                   '&:hover': { color: 'var(--color-link-hover)' },
                   '&.Mui-selected': { color: 'var(--color-link-hover)', fontWeight: 700 },
                 }}

@@ -60,6 +60,7 @@ function StoryTabs({ sections }) {
 
       {active && (
         <CardContent
+          key={active.id}
           role="tabpanel"
           id={`story-panel-${active.id}`}
           aria-labelledby={`story-tab-${active.id}`}
@@ -72,6 +73,9 @@ function StoryTabs({ sections }) {
             whiteSpace: 'pre-line',
             wordBreak: 'keep-all',
             overflowWrap: 'break-word',
+            // 탭을 바꾸면 내용이 짧게 나타난다. (모션 줄이기 설정이면 생략)
+            animation: 'fade-in 0.2s var(--ease-out)',
+            '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           }}
         >
           {active.content.split('\n\n').map((paragraph, index) => (

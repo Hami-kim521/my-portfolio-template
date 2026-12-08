@@ -2,13 +2,12 @@ import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 
 import { getCategoryColor, groupSkillsByCategory } from '../../utils/skills';
 import SkillCard from './skill-card';
 
 /**
- * SkillsSection 컴포넌트 - 카테고리별로 묶은 스킬 그리드
+ * SkillsSection 컴포넌트 - 스킬 카드 그리드 (카테고리는 카드의 색과 라벨로 구분)
  * 그리드: 모바일 1열 / 태블릿 2열 / 데스크탑 3열. 숙련도(level)는 화면에 표시하지 않는다.
  *
  * Props:
@@ -19,7 +18,8 @@ import SkillCard from './skill-card';
  * <SkillsSection id="skill-tree" skills={skillsData} />
  */
 function SkillsSection({ id, skills }) {
-  const groups = groupSkillsByCategory(skills);
+  // 카테고리 색 순서는 카테고리가 처음 나온 순서로 정한다.
+  const categories = groupSkillsByCategory(skills).map(([category]) => category);
 
   return (
     <Card
@@ -32,7 +32,7 @@ function SkillsSection({ id, skills }) {
         borderColor: 'var(--color-border)',
         borderTop: '2px solid var(--color-primary)',
         borderRadius: 2,
-        scrollMarginTop: { xs: 120, sm: 76 },
+        scrollMarginTop: { xs: 88, sm: 76 },
       }}
     >
       <CardContent sx={{ p: { xs: 2, md: 4 } }}>
@@ -43,49 +43,25 @@ function SkillsSection({ id, skills }) {
         >
           Skills
         </Box>
-
-        <Stack spacing={3}>
-          {groups.map(([category, items], index) => {
-            const color = getCategoryColor(category, index);
-            return (
-              <Box key={category}>
-                <Box
-                  component="h3"
-                  sx={{
-                    m: 0,
-                    mb: 1.5,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 1,
-                    fontSize: '1rem',
-                  }}
-                >
-                  <Box
-                    component="span"
-                    aria-hidden
-                    sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: color }}
-                  />
-                  {category}
-                </Box>
-                <Box
-                  component="ul"
-                  aria-label={`${category} 스킬`}
-                  sx={{
-                    display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-                    gap: 1.5,
-                    m: 0,
-                    p: 0,
-                  }}
-                >
-                  {items.map((skill) => (
-                    <SkillCard key={skill.id} skill={skill} color={color} />
-                  ))}
-                </Box>
-              </Box>
-            );
-          })}
-        </Stack>
+        <Box
+          component="ul"
+          aria-label="스킬 목록"
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            gap: 1.5,
+            m: 0,
+            p: 0,
+          }}
+        >
+          {skills.map((skill) => (
+            <SkillCard
+              key={skill.id}
+              skill={skill}
+              color={getCategoryColor(skill.category, categories.indexOf(skill.category))}
+            />
+          ))}
+        </Box>
       </CardContent>
     </Card>
   );

@@ -39,8 +39,8 @@ export default function SectionCard({
         borderColor: 'var(--color-border)',
         borderTop: '2px solid var(--color-primary)',
         borderRadius: 2,
-        // 메뉴에서 스크롤할 때 상단 고정 헤더에 가리지 않도록 여백 확보 (모바일은 헤더가 두 줄)
-        scrollMarginTop: { xs: 120, sm: 76 },
+        // 메뉴에서 스크롤할 때 상단 고정 헤더에 가리지 않도록 여백 확보
+        scrollMarginTop: { xs: 88, sm: 76 },
       }}
     >
       <CardContent

@@ -49,6 +49,9 @@
   --color-link: #1A1A1A;
   --color-link-hover: #2F5D3A;
 
+  /* 모션: 들어올 때 쓰는 강한 ease-out 곡선 (animate 스킬 기준) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   color-scheme: light dark;
 }
 
@@ -131,4 +134,15 @@ html, body {
     background: none;
     color: var(--color-text-primary);
   }
+}
+
+/* 모션: 페이지 처음 열릴 때 히어로가 한 번, 탭 내용이 바뀔 때만 짧게 움직인다. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

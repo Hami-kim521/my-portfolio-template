@@ -23,11 +23,11 @@ const BUTTON_SX = {
 const spinner = <CircularProgress size={14} color="inherit" aria-label="로딩 중" />;
 
 /**
- * ProjectActions 컴포넌트 - Live Demo / View Details 버튼
+ * ProjectActions 컴포넌트 - 데모 보기 / 자세히 보기 버튼
  *
  * Props:
  * @param {object} project - 프로젝트 데이터 [Required]
- * @param {boolean} showDetails - View Details 버튼 표시 [Optional, 기본값: true]
+ * @param {boolean} showDetails - 자세히 보기 버튼 표시 [Optional, 기본값: true]
  *
  * Example usage:
  * <ProjectActions project={project} />
@@ -72,10 +72,10 @@ export default function ProjectActions({ project, showDetails = true }) {
         rel="noopener noreferrer"
         onClick={handleDemoClick}
         startIcon={isOpeningDemo ? spinner : <OpenInNewIcon />}
-        aria-label={`${project.title} Live Demo (새 탭)`}
+        aria-label={`${project.title} 데모 보기 (새 탭)`}
         sx={BUTTON_SX}
       >
-        Live Demo
+        데모 보기
       </Button>
       {showDetails && (
         <Button
@@ -85,10 +85,10 @@ export default function ProjectActions({ project, showDetails = true }) {
           onClick={handleDetailClick}
           disabled={isOpeningDetail}
           startIcon={isOpeningDetail ? spinner : <ArticleOutlinedIcon />}
-          aria-label={`${project.title} View Details`}
+          aria-label={`${project.title} 자세히 보기`}
           sx={{ ...BUTTON_SX, borderColor: 'var(--color-border)' }}
         >
-          View Details
+          자세히 보기
         </Button>
       )}
     </Stack>

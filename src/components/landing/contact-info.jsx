@@ -1,13 +1,11 @@
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 
-/** TODO: 실제 연락처 / SNS 주소로 교체하세요. */
+/** SNS 는 실제 주소가 있는 것만 둔다. Instagram / LinkedIn 은 주소가 정해지면 SOCIALS 에 추가하세요. */
 const CONTACTS = [
   { id: 'email', Icon: EmailOutlinedIcon, text: 'kimhami521@naver.com', href: 'mailto:kimhami521@naver.com' },
   { id: 'phone', Icon: PhoneOutlinedIcon, text: '010-9205-6747', href: 'tel:01092056747' },
@@ -16,8 +14,6 @@ const CONTACTS = [
 
 const SOCIALS = [
   { id: 'github', label: 'GitHub', Icon: GitHubIcon, href: 'https://github.com/Hami-kim521' },
-  { id: 'instagram', label: 'Instagram', Icon: InstagramIcon, href: 'https://www.instagram.com/' },
-  { id: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/' },
 ];
 
 /**

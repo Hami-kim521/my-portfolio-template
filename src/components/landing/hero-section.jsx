@@ -5,13 +5,13 @@ import Stack from '@mui/material/Stack';
 
 /**
  * 히어로에 들어가는 문구 - 소개 내용이 정해지면 여기만 고치면 된다.
- * (현재 값은 임시 문구)
+ * (소개 문구는 초안이니 마음에 맞게 고치세요)
  */
 const HERO_CONTENT = {
   eyebrow: 'PORTFOLIO',
   name: '김하미',
   tagline: '아이디어를 직접 만들고 배포하는 개발자',
-  description: '여기에 나를 한두 문장으로 소개하는 글이 들어갑니다.',
+  description: '3년간 웹을 가르친 경험으로, 디자인한 화면을 직접 코드로 구현해 결과물로 만듭니다.',
 };
 
 /** 포레스트 그린 배경 위 색 (라이트/다크 모드와 무관하게 고정) */
@@ -52,7 +52,10 @@ export default function HeroSection() {
         px: { xs: 3, md: 8 },
         py: { xs: 6, md: 10 },
         overflow: 'hidden',
-        scrollMarginTop: { xs: 120, sm: 76 },
+        scrollMarginTop: { xs: 88, sm: 76 },
+        // 처음 열릴 때 한 번만 올라오며 나타난다. (모션 줄이기 설정이면 생략)
+        animation: 'rise-in 0.5s var(--ease-out) both',
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
       }}
     >
       <Box
