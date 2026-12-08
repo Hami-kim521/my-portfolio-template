@@ -32,7 +32,7 @@ function SkillsSection({ id, skills }) {
         borderColor: 'var(--color-border)',
         borderTop: '2px solid var(--color-primary)',
         borderRadius: 2,
-        scrollMarginTop: { xs: 88, sm: 76 },
+        scrollMarginTop: { xs: 68, sm: 76 },
       }}
     >
       <CardContent sx={{ p: { xs: 2, md: 4 } }}>

@@ -53,7 +53,7 @@ export default function HeroSection() {
         px: { xs: 3, md: 8 },
         py: { xs: 6, md: 10 },
         overflow: 'hidden',
-        scrollMarginTop: { xs: 88, sm: 76 },
+        scrollMarginTop: { xs: 68, sm: 76 },
         // 처음 열릴 때 한 번만 올라오며 나타난다. (모션 줄이기 설정이면 생략)
         animation: 'rise-in 0.5s var(--ease-out) both',
         '@media (prefers-reduced-motion: reduce)': { animation: 'none' },

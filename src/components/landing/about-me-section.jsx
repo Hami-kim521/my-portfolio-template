@@ -21,7 +21,7 @@ export default function AboutMeSection() {
       component="section"
       id="about-me"
       aria-labelledby="about-me-title"
-      sx={{ scrollMarginTop: { xs: 88, sm: 76 } }}
+      sx={{ scrollMarginTop: { xs: 68, sm: 76 } }}
     >
       <Box
         component="h2"

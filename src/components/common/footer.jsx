@@ -3,6 +3,8 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 
+const THIS_YEAR = new Date().getFullYear();
+
 /** 맨 위로 부드럽게 이동 (모션 줄이기 설정이면 즉시 이동) */
 function scrollToTop() {
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +36,7 @@ export default function Footer() {
           fontSize: '0.875rem',
         }}
       >
-        <Box component="span">© {new Date().getFullYear()} 김하미</Box>
+        <Box component="span">© {THIS_YEAR} 김하미</Box>
         <Button
           color="inherit"
           size="small"

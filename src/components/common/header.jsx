@@ -68,6 +68,8 @@ export default function Header() {
           <Box
             sx={{
               py: 1.5,
+              // 모바일에서는 메뉴 4개가 한 줄에 들어가도록 로고를 숨긴다. (히어로에 이름이 크게 있음)
+              display: { xs: 'none', sm: 'block' },
               fontSize: { xs: 17, sm: 20 },
               fontWeight: 700,
               color: 'var(--color-text-secondary)',
@@ -80,7 +82,10 @@ export default function Header() {
             value={current}
             aria-label="메인 메뉴"
             slotProps={{ indicator: { sx: { display: 'none' } } }}
-            sx={{ ml: { xs: -0.875, sm: 0 } }}
+            sx={{
+              width: { xs: '100%', sm: 'auto' },
+              '& .MuiTabs-flexContainer': { justifyContent: { xs: 'space-around', sm: 'flex-start' } },
+            }}
           >
             {TABS.map(({ label, to }) => (
               <Tab
