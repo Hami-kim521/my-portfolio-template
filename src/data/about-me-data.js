@@ -33,3 +33,57 @@ export const aboutMeData = {
     },
   ],
 };
+
+/**
+ * 스킬 데이터
+ * - level: 화면에는 보이지 않고, 정렬/상위 N개 선택에만 쓰는 값
+ * - isMain: 홈 탭에 보여 줄 메인 스킬 여부
+ * - icon: components/about/skill-icon.jsx 의 SKILL_ICONS 키
+ */
+export const skillsData = [
+  {
+    id: 1,
+    icon: 'orange-diamond',
+    name: 'HTML',
+    level: 80,
+    category: 'Frontend',
+    description: '시맨틱 태그로 의미 있는 웹 문서 구조를 만듭니다.',
+    isMain: true,
+  },
+  {
+    id: 2,
+    icon: 'palette',
+    name: 'CSS',
+    level: 75,
+    category: 'Frontend',
+    description: '반응형 레이아웃과 디자인 시스템 변수를 활용해 화면을 꾸밉니다.',
+    isMain: true,
+  },
+  {
+    id: 3,
+    icon: 'zap',
+    name: 'JavaScript',
+    level: 70,
+    category: 'Frontend',
+    description: '화면에 동작과 데이터를 연결합니다.',
+    isMain: true,
+  },
+  {
+    id: 4,
+    icon: 'atom',
+    name: 'React',
+    level: 60,
+    category: 'Framework',
+    description: '재사용 가능한 컴포넌트로 UI를 설계합니다.',
+    isMain: true,
+  },
+  {
+    id: 5,
+    icon: 'target',
+    name: 'Figma',
+    level: 65,
+    category: 'Design',
+    description: '시안을 디자인하고 그 결과를 직접 구현으로 이어갑니다.',
+    isMain: false,
+  },
+];

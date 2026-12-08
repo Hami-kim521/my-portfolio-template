@@ -7,7 +7,8 @@ import Stack from '@mui/material/Stack';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 import BasicInfoCard from '../components/about/basic-info-card';
-import { aboutMeData as initialData } from '../data/about-me-data';
+import SkillsSection from '../components/about/skills-section';
+import { aboutMeData as initialData, skillsData as initialSkills } from '../data/about-me-data';
 
 /**
  * AboutPage - About Me
@@ -15,11 +16,28 @@ import { aboutMeData as initialData } from '../data/about-me-data';
  */
 export default function AboutPage() {
   const [aboutMe] = useState(initialData);
+  const [skills, setSkills] = useState(initialSkills);
   // 첫 번째 섹션만 펼친 상태로 시작
   const [expandedId, setExpandedId] = useState(aboutMe.sections[0]?.id ?? false);
 
   const handleChange = (id) => (_event, isExpanded) => {
     setExpandedId(isExpanded ? id : false);
+  };
+
+  // 새 스킬은 숙련도 정보가 없으므로 level 0, 메인 스킬 아님으로 시작한다.
+  const handleAddSkill = ({ name, category, description }) => {
+    setSkills((prev) => [
+      ...prev,
+      {
+        id: Math.max(0, ...prev.map((s) => s.id)) + 1,
+        icon: 'code',
+        name,
+        level: 0,
+        category,
+        description,
+        isMain: false,
+      },
+    ]);
   };
 
   return (
@@ -65,6 +83,8 @@ export default function AboutPage() {
           </Accordion>
         ))}
       </Box>
+
+      <SkillsSection skills={skills} onAddSkill={handleAddSkill} />
     </Stack>
   );
 }
