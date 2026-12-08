@@ -67,7 +67,11 @@ export default function SectionCard({
           sx={{
             m: 0,
             fontSize: { xs: '1rem', md: '1.1rem' },
-            lineHeight: 1.6,
+            lineHeight: 1.7,
+            // 줄바꿈 문자(\n)를 살리고, 단어 중간에서 끊기지 않게 한다.
+            whiteSpace: 'pre-line',
+            wordBreak: 'keep-all',
+            overflowWrap: 'break-word',
             color: isHighlight ? 'var(--color-cream)' : 'var(--color-text-primary)',
           }}
         >
