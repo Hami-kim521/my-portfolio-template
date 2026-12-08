@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -17,7 +18,7 @@ import SkillCard from './skill-card';
  * Example usage:
  * <SkillsSection id="skill-tree" skills={skillsData} />
  */
-export default function SkillsSection({ id, skills }) {
+function SkillsSection({ id, skills }) {
   const groups = groupSkillsByCategory(skills);
 
   return (
@@ -89,3 +90,5 @@ export default function SkillsSection({ id, skills }) {
     </Card>
   );
 }
+
+export default memo(SkillsSection);

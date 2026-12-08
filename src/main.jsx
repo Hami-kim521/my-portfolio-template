@@ -6,6 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import App from './App.jsx';
+import { PortfolioProvider } from './context/portfolio-provider.jsx';
 import theme from './theme.js';
 import './index.css';
 
@@ -14,9 +15,11 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <HashRouter>
-        <App />
-      </HashRouter>
+      <PortfolioProvider>
+        <HashRouter>
+          <App />
+        </HashRouter>
+      </PortfolioProvider>
     </ThemeProvider>
   </StrictMode>,
 );

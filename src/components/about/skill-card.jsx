@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Tooltip from '@mui/material/Tooltip';
 
@@ -13,7 +14,7 @@ import SkillIcon from './skill-icon';
  * Example usage:
  * <SkillCard skill={skill} color="#4E8A4A" />
  */
-export default function SkillCard({ skill, color }) {
+function SkillCard({ skill, color }) {
   const { name, description } = skill;
 
   return (
@@ -42,3 +43,5 @@ export default function SkillCard({ skill, color }) {
     </Tooltip>
   );
 }
+
+export default memo(SkillCard);

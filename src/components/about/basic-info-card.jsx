@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -14,7 +15,7 @@ import Stack from '@mui/material/Stack';
  * Example usage:
  * <BasicInfoCard info={aboutMeData.basicInfo} />
  */
-export default function BasicInfoCard({ info }) {
+function BasicInfoCard({ info }) {
   const rows = [
     { label: '학력', value: info.education },
     { label: '전공', value: info.major },
@@ -87,3 +88,5 @@ export default function BasicInfoCard({ info }) {
     </Card>
   );
 }
+
+export default memo(BasicInfoCard);
