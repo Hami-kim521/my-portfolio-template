@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * useActiveSection - 화면 위쪽에서 40% 지점에 걸쳐 있는 섹션의 id 를 돌려준다. (스크롤 위치 추적)
+ * useActiveSection - 화면 위쪽에서 30% 지점에 걸쳐 있는 섹션의 id 를 돌려준다. (스크롤 위치 추적)
  *
  * Props:
  * @param {string[]} ids - 추적할 섹션 id 목록 [Required]
@@ -29,8 +29,8 @@ export default function useActiveSection(ids, isEnabled) {
           if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
-      // 화면 위에서 40% 높이의 가는 띠를 지나가는 섹션을 현재 섹션으로 본다.
-      { rootMargin: '-40% 0px -59% 0px' },
+      // 화면 위에서 30% 높이의 가는 띠를 지나가는 섹션을 현재 섹션으로 본다.
+      { rootMargin: '-30% 0px -69% 0px' },
     );
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
