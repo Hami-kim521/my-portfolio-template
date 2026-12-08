@@ -12,6 +12,7 @@ import SkillTreeSection from '../components/landing/skill-tree-section';
 const SECTION_BY_PATH = {
   '/about': 'about-me',
   '/projects': 'projects',
+  '/contact': 'contact',
 };
 
 /**
@@ -34,7 +35,7 @@ export default function HomePage() {
   }, [pathname, key]);
 
   return (
-    <Stack spacing={{ xs: 2, md: 3 }}>
+    <Stack spacing={{ xs: 3, md: 6 }}>
       <HeroSection />
       <AboutMeSection />
       <SkillTreeSection />

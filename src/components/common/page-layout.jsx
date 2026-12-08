@@ -4,6 +4,8 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 
 import ProjectStatus from '../projects/project-status';
+import { HOME_PATHS } from '../../utils/home-paths';
+import Footer from './footer';
 import Header from './header';
 import LoadErrorBoundary from './load-error-boundary';
 
@@ -15,8 +17,8 @@ import LoadErrorBoundary from './load-error-boundary';
  */
 export default function PageLayout() {
   const { pathname } = useLocation();
-  // /, /about, /projects 는 같은 홈 화면이므로 다시 그리지 않도록 같은 key 를 사용
-  const pageKey = pathname === '/projects' || pathname === '/about' ? '/' : pathname;
+  // /, /about, /projects, /contact 는 같은 홈 화면이므로 다시 그리지 않도록 같은 key 를 사용
+  const pageKey = HOME_PATHS.includes(pathname) ? '/' : pathname;
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -67,6 +69,7 @@ export default function PageLayout() {
           </LoadErrorBoundary>
         </Container>
       </Box>
+      <Footer />
     </Box>
   );
 }

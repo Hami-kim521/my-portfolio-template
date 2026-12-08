@@ -6,28 +6,28 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 
 import useActiveSection from '../../hooks/use-active-section';
+import { HOME_PATHS } from '../../utils/home-paths';
 
 const TABS = [
   { label: 'Home', to: '/' },
   { label: 'About Me', to: '/about' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Contact', to: '/contact' },
 ];
 
-/** 홈 화면의 주소들 - 이 주소에서는 스크롤 위치에 따라 선택된 메뉴가 바뀐다. */
-const HOME_PATHS = ['/', '/about', '/projects'];
 
-/** 섹션 id -> 선택할 메뉴 (false 는 해당하는 메뉴가 없음) */
+/** 섹션 id -> 선택할 메뉴 (모두 메뉴가 있음) */
 const TAB_BY_SECTION = {
   hero: '/',
   'about-me': '/about',
   'skill-tree': '/about',
   projects: '/projects',
-  contact: false,
+  contact: '/contact',
 };
 const SECTION_IDS = Object.keys(TAB_BY_SECTION);
 
 /**
- * Header 컴포넌트 - 로고와 Home / About Me / Projects 탭 네비게이션
+ * Header 컴포넌트 - 로고와 Home / About Me / Projects / Contact 탭 네비게이션
  * 메뉴를 누르면 해당 섹션으로 이동하고, 스크롤하면 지금 보는 섹션의 메뉴가 선택된다.
  *
  * Example usage:
@@ -68,7 +68,7 @@ export default function Header() {
           <Box
             sx={{
               py: 1.5,
-              fontSize: 20,
+              fontSize: { xs: 17, sm: 20 },
               fontWeight: 700,
               color: 'var(--color-text-secondary)',
             }}
@@ -80,7 +80,7 @@ export default function Header() {
             value={current}
             aria-label="메인 메뉴"
             slotProps={{ indicator: { sx: { display: 'none' } } }}
-            sx={{ ml: { xs: -1.25, sm: 0 } }}
+            sx={{ ml: { xs: -0.875, sm: 0 } }}
           >
             {TABS.map(({ label, to }) => (
               <Tab
@@ -92,9 +92,9 @@ export default function Header() {
                 to={to}
                 sx={{
                   minWidth: 0,
-                  px: { xs: 1.25, sm: 2 },
+                  px: { xs: 0.875, sm: 2 },
                   textTransform: 'none',
-                  fontSize: { xs: '0.9375rem', sm: '1rem' },
+                  fontSize: { xs: '0.875rem', sm: '1rem' },
                   color: 'var(--color-text-primary)',
                   fontWeight: 600,
                   transition: 'color 0.15s ease-out',

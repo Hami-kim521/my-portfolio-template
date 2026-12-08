@@ -13,6 +13,8 @@ export default function App() {
         <Route path="/about" element={<HomePage />} />
         {/* 홈의 Projects 섹션으로 스크롤 */}
         <Route path="/projects" element={<HomePage />} />
+        {/* 홈의 Contact 섹션으로 스크롤 */}
+        <Route path="/contact" element={<HomePage />} />
         <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

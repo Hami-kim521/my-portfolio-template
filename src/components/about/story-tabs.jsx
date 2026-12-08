@@ -40,7 +40,12 @@ function StoryTabs({ sections }) {
         allowScrollButtonsMobile
         aria-label="이야기 메뉴"
         slotProps={{ indicator: { sx: { bgcolor: 'var(--color-primary)', height: 3 } } }}
-        sx={{ borderBottom: '1px solid var(--color-border)', px: { xs: 0, md: 2 } }}
+        sx={{
+          borderBottom: '1px solid var(--color-border)',
+          px: { xs: 0, md: 2 },
+          // 내용이 가운데 정렬이므로 탭도 가운데에 둔다. (넘칠 때는 좌우 스크롤)
+          '& .MuiTabs-flexContainer': { justifyContent: 'center' },
+        }}
       >
         {sections.map(({ id, title }) => (
           <Tab

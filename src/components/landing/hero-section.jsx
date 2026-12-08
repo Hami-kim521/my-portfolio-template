@@ -45,6 +45,7 @@ export default function HeroSection() {
         bgcolor: 'var(--color-forest)',
         borderRadius: 2,
         borderTop: '2px solid var(--color-primary)',
+        position: 'relative',
         minHeight: { xs: 480, md: 'calc(100vh - 160px)' },
         display: 'flex',
         flexDirection: 'column',
@@ -58,6 +59,25 @@ export default function HeroSection() {
         '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
       }}
     >
+      {/* 빈 오른쪽 공간을 채우는 장식용 캐릭터 (넓은 화면에서만) */}
+      <Box
+        component="img"
+        src={`${import.meta.env.BASE_URL}profile-character.svg`}
+        alt=""
+        aria-hidden
+        decoding="async"
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          position: 'absolute',
+          right: 48,
+          bottom: 48,
+          width: 180,
+          height: 180,
+          borderRadius: '50%',
+          border: `4px solid ${CREAM}`,
+        }}
+      />
+
       <Box
         component="p"
         sx={{
