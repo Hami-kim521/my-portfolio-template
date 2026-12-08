@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -18,6 +18,7 @@ import Tabs from '@mui/material/Tabs';
 function StoryTabs({ sections }) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? false);
   const active = sections.find((section) => section.id === activeId);
+  const handleChange = useCallback((_event, id) => setActiveId(id), []);
 
   return (
     <Card
@@ -33,7 +34,7 @@ function StoryTabs({ sections }) {
     >
       <Tabs
         value={activeId}
-        onChange={(_event, id) => setActiveId(id)}
+        onChange={handleChange}
         variant="scrollable"
         scrollButtons="auto"
         allowScrollButtonsMobile
@@ -51,7 +52,9 @@ function StoryTabs({ sections }) {
             sx={{
               color: 'var(--color-text-primary)',
               fontWeight: 600,
-              fontSize: { xs: '0.9375rem', md: '1rem' },
+              minWidth: 0,
+              px: { xs: 1, sm: 2 },
+              fontSize: { xs: '0.875rem', md: '1rem' },
               '&.Mui-selected': { color: 'var(--color-text-secondary)' },
             }}
           />

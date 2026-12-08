@@ -44,6 +44,7 @@ function BasicInfoCard({ info }) {
         <Avatar
           src={info.photo}
           alt={`${info.name} 프로필 캐릭터`}
+          slotProps={{ img: { loading: 'lazy', decoding: 'async' } }}
           sx={{
             width: { xs: 120, md: 160 },
             height: { xs: 120, md: 160 },

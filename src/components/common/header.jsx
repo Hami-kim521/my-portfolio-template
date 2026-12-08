@@ -88,6 +88,7 @@ export default function Header() {
                 label={label}
                 value={to}
                 component={RouterLink}
+                aria-current={current === to ? 'location' : undefined}
                 to={to}
                 sx={{
                   minWidth: 0,

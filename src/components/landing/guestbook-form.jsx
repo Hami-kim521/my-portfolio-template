@@ -13,7 +13,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 const EMOJIS = [
   '😊', '😄', '😆', '🥰', '😍', '🤩', '🥳', '😎',
-  '😌', '🤗', '🥹', '😢', '😅', '🤔', '😮', '😴',
+  '😌', '🤗', '😇', '😢', '😅', '🤔', '😮', '😴',
 ];
 const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
