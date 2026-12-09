@@ -470,7 +470,7 @@
   user-select: none;
 }
 
-/* Off 모습: 얼굴(50%, 40svh)이 메인 프로필 얼굴과 겹치도록 놓고, 커서 주변만 마스크로 드러낸다. */
+/* Off 모습(머리띠 + 운동복): 얼굴 크기와 위치(50%, 40svh)를 메인 프로필과 맞춰 겹치고, 커서 주변만 마스크로 드러낸다. */
 .hm-hero__workout {
   --cx: 50%;
   --cy: 50%;
@@ -478,17 +478,17 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle var(--cr) at var(--cx) var(--cy), #000 62%, transparent 100%);
-  mask-image: radial-gradient(circle var(--cr) at var(--cx) var(--cy), #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--cr) at var(--cx) var(--cy), #000 80%, transparent 100%);
+  mask-image: radial-gradient(circle var(--cr) at var(--cx) var(--cy), #000 80%, transparent 100%);
 }
 
 .hm-hero__workout img {
   position: absolute;
   max-width: none;
-  width: calc(var(--h) * 1.03);
+  width: calc(var(--h) * 0.32);
   height: auto;
-  left: calc(50% - var(--h) * 0.515);
-  top: calc(40svh - var(--h) * 1.3 * 0.245);
+  left: calc(50% - var(--h) * 0.158);
+  top: calc(40svh - var(--h) * 0.165);
 }
 
 /* 왼쪽 아래 노치 카드 */

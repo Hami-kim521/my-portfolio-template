@@ -96,10 +96,10 @@ export default function HeroSection() {
           // 커서 reveal: 위치는 늦게 따라오고, 빠르게 움직일수록 커진다.
           const dx = state.px - state.cx;
           const dy = state.py - state.cy;
-          state.pace = damp(state.pace, Math.min(1, Math.hypot(dx, dy) / 220), 4, dt);
+          state.pace = damp(state.pace, Math.min(1, Math.hypot(dx, dy) / 120), 3, dt);
           state.cx = damp(state.cx, state.px, 6, dt);
           state.cy = damp(state.cy, state.py, 6, dt);
-          const radius = Math.max(state.pace * 230, state.full * window.innerWidth * 1.4);
+          const radius = Math.max(state.pace * 360, state.full * window.innerWidth * 1.4);
           workout.style.setProperty('--cx', `${state.cx.toFixed(1)}px`);
           workout.style.setProperty('--cy', `${state.cy.toFixed(1)}px`);
           workout.style.setProperty('--cr', `${radius.toFixed(1)}px`);
@@ -153,9 +153,9 @@ export default function HeroSection() {
               fetchPriority="high"
               decoding="async"
             />
-            {/* Off 모습: 커서가 지나가는 곳에서만 드러나는 운동 일러스트 (얼굴 위치가 메인 프로필과 겹친다) */}
+            {/* Off 모습: 머리띠를 하고 운동복을 입은 모습이 커서가 지나가는 곳에서만 드러난다 (얼굴이 메인 프로필과 겹친다) */}
             <div className="hm-hero__workout" aria-hidden="true">
-              <img src={`${BASE}profile-workout.webp`} alt="" width="1300" height="1642" decoding="async" />
+              <img src={`${BASE}profile-workout.webp`} alt="" width="330" height="660" decoding="async" />
             </div>
           </div>
         </div>
