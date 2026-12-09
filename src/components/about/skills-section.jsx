@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -19,7 +19,10 @@ import SkillCard from './skill-card';
  */
 function SkillsSection({ id, skills }) {
   // 카테고리 색 순서는 카테고리가 처음 나온 순서로 정한다.
-  const categories = groupSkillsByCategory(skills).map(([category]) => category);
+  const categories = useMemo(
+    () => groupSkillsByCategory(skills).map(([category]) => category),
+    [skills],
+  );
 
   return (
     <Card

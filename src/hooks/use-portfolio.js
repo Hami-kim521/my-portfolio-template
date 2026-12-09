@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import PortfolioContext from '../context/portfolio-context';
 
 /**
- * usePortfolio - { aboutMeData, setAboutMeData, homeData } 를 돌려주는 훅
+ * usePortfolio - { aboutMeData, setAboutMeData } 를 돌려주는 훅
  *
  * Example usage:
  * const { aboutMeData } = usePortfolio();

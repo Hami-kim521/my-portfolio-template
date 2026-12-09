@@ -16,9 +16,11 @@ import Tabs from '@mui/material/Tabs';
  * <StoryTabs sections={aboutMeData.sections} />
  */
 function StoryTabs({ sections }) {
-  const [activeId, setActiveId] = useState(sections[0]?.id ?? false);
-  const active = sections.find((section) => section.id === activeId);
-  const handleChange = useCallback((_event, id) => setActiveId(id), []);
+  const [selectedId, setSelectedId] = useState(sections[0]?.id ?? false);
+  // 데이터가 바뀌어 선택한 탭이 사라졌다면 첫 탭으로 돌아가, 내용이 빈 화면이 되지 않게 한다.
+  const active = sections.find((section) => section.id === selectedId) ?? sections[0];
+  const activeId = active?.id ?? false;
+  const handleChange = useCallback((_event, id) => setSelectedId(id), []);
 
   return (
     <Card
@@ -87,7 +89,8 @@ function StoryTabs({ sections }) {
           }}
         >
           {active.content.split('\n\n').map((paragraph, index) => (
-            <Box key={paragraph} component="p" sx={{ m: 0, mt: index === 0 ? 0 : 1.5 }}>
+            // 같은 문장이 두 번 나와도 key 가 겹치지 않도록 순서를 함께 쓴다.
+            <Box key={`${index}-${paragraph}`} component="p" sx={{ m: 0, mt: index === 0 ? 0 : 1.5 }}>
               {paragraph}
             </Box>
           ))}
