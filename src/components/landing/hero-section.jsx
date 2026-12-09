@@ -74,7 +74,6 @@ export default function HeroSection() {
         .timeline({ defaults: { ease: 'power3.out' }, onComplete: () => setIsIntroDone(true) })
         .from(q('.hm-hero__topo'), { opacity: 0, duration: 1.4 }, 0)
         .from(q('.hm-hero__portrait'), { yPercent: 7, opacity: 0, duration: 1.5 }, 0.1)
-        .from(q('.hm-hero__dome'), { opacity: 0, scale: 0.85, duration: 1.2 }, 0.7)
         .from(q('.hm-hero__now'), { y: 40, opacity: 0, duration: 0.9 }, 0.9)
         .from(q('.hm-hero__role'), { y: 20, opacity: 0, duration: 0.9 }, 1.0);
 
@@ -86,34 +85,72 @@ export default function HeroSection() {
         scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: true },
       });
 
-      // 마우스 패럴랙스: 인물은 반대로, 배경은 느리게, 돔은 커서를 따라간다.
+      // 마우스 인터랙션 (레퍼런스와 동일한 구조)
+      // 1) 정규화한 마우스(-1~1)를 감쇠(damp)로 따라가며, 머리가 최대 약 4.3° 회전한다.
+      // 2) 스크롤이 내려갈수록 상하 회전은 줄어든다. 가로 768px 이하에서는 상하 회전이 없다.
+      // 3) 왼쪽 아래 카드에 올리면 헬멧(와이어프레임 돔)이 1.5초 expo.inOut로 나타나고 머리 움직임은 멈춘다.
+      // 4) 커서가 지나간 자리에는 속도에 따라 크기가 변하는 라임 등고선 잔상이 남는다.
       if (window.matchMedia('(pointer: fine)').matches) {
         const rig = q('.hm-hero__rig');
-        const topo = q('.hm-hero__topo');
         const dome = q('.hm-hero__dome');
-        const rigX = gsap.quickTo(rig, 'x', { duration: 1.1, ease: 'power3.out' });
-        const rigY = gsap.quickTo(rig, 'y', { duration: 1.1, ease: 'power3.out' });
-        const rigR = gsap.quickTo(rig, 'rotationY', { duration: 1.3, ease: 'power3.out' });
-        const topoX = gsap.quickTo(topo, 'x', { duration: 1.6, ease: 'power3.out' });
-        const topoY = gsap.quickTo(topo, 'y', { duration: 1.6, ease: 'power3.out' });
-        const domeX = gsap.quickTo(dome, 'x', { duration: 0.8, ease: 'power3.out' });
-        const domeY = gsap.quickTo(dome, 'y', { duration: 0.8, ease: 'power3.out' });
-        const domeR = gsap.quickTo(dome, 'rotation', { duration: 0.8, ease: 'power3.out' });
+        const trail = q('.hm-hero__trail');
+        const nowCard = q('.hm-hero__now');
+        const hero = q('.hm-hero');
+        const MOVE_INTENSITY = 0.075 * (180 / Math.PI); // 레퍼런스 0.075rad ≈ 4.3°
+        const state = { tx: 0, ty: 0, x: 0, y: 0, cx: 0, cy: 0, px: 0, py: 0, pace: 0, reveal: 1, helmet: 0, scroll: 0 };
+        const damp = (from, to, lambda, dt) => from + (to - from) * (1 - Math.exp(-lambda * dt));
 
         const onMove = (event) => {
-          const nx = (event.clientX / window.innerWidth - 0.5) * 2;
-          const ny = (event.clientY / window.innerHeight - 0.5) * 2;
-          rigX(nx * -16);
-          rigY(ny * -8);
-          rigR(nx * 3.5);
-          topoX(nx * 28);
-          topoY(ny * 18);
-          domeX(nx * 26);
-          domeY(ny * 12);
-          domeR(nx * 4);
+          state.tx = (event.clientX / window.innerWidth - 0.5) * 2;
+          state.ty = (event.clientY / window.innerHeight - 0.5) * 2;
+          const rect = hero.getBoundingClientRect();
+          state.px = event.clientX - rect.left;
+          state.py = event.clientY - rect.top;
         };
+
+        const onTick = (_time, deltaMs) => {
+          const dt = Math.min(deltaMs, 50) / 1000;
+          state.x = damp(state.x, state.tx, 3.2, dt);
+          state.y = damp(state.y, state.ty, 3.2, dt);
+          state.scroll = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.4)));
+          const canTilt = window.innerWidth > 768;
+          const rotY = state.x * MOVE_INTENSITY * state.reveal;
+          const rotX = canTilt ? -state.y * MOVE_INTENSITY * state.reveal * (1 - state.scroll) : 0;
+          gsap.set(rig, { rotationY: rotY, rotationX: rotX, x: state.x * 0.02 * 700 * state.reveal });
+          // 헬멧은 머리 회전의 1/1.5만 따라가고, 살짝 앞으로 숙여진다.
+          gsap.set(dome, { rotationY: rotY / 1.5, rotationX: rotX / 1.5 + 10.8, opacity: state.helmet * 0.6 });
+
+          // 커서 잔상: 위치는 늦게 따라오고, 빠르게 움직일수록 커진다.
+          const dx = state.px - state.cx;
+          const dy = state.py - state.cy;
+          state.pace = damp(state.pace, Math.min(1, Math.hypot(dx, dy) / 220), 4, dt);
+          state.cx = damp(state.cx, state.px, 6, dt);
+          state.cy = damp(state.cy, state.py, 6, dt);
+          trail.style.setProperty('--cx', `${state.cx.toFixed(1)}px`);
+          trail.style.setProperty('--cy', `${state.cy.toFixed(1)}px`);
+          trail.style.setProperty('--cr', `${(90 + state.pace * 170).toFixed(1)}px`);
+          trail.style.opacity = String(Math.min(1, 0.25 + state.pace * 1.2));
+        };
+
+        const onEnter = () => {
+          gsap.to(state, { helmet: 1, duration: 1.5, ease: 'expo.inOut', overwrite: true });
+          gsap.to(state, { reveal: 0, duration: 1.5, ease: 'power1.inOut' });
+        };
+        const onLeave = () => {
+          gsap.to(state, { helmet: 0, duration: 1, ease: 'expo.inOut', overwrite: true });
+          gsap.to(state, { reveal: 1, duration: 1, ease: 'power1.inOut' });
+        };
+
         window.addEventListener('pointermove', onMove);
-        return () => window.removeEventListener('pointermove', onMove);
+        gsap.ticker.add(onTick);
+        nowCard.addEventListener('mouseenter', onEnter);
+        nowCard.addEventListener('mouseleave', onLeave);
+        return () => {
+          window.removeEventListener('pointermove', onMove);
+          gsap.ticker.remove(onTick);
+          nowCard.removeEventListener('mouseenter', onEnter);
+          nowCard.removeEventListener('mouseleave', onLeave);
+        };
       }
       return undefined;
     }, track);
@@ -131,6 +168,9 @@ export default function HeroSection() {
         </h1>
 
         <div className="hm-topo hm-hero__topo" aria-hidden="true" />
+        <div className="hm-hero__trail" aria-hidden="true">
+          <div className="hm-topo hm-hero__topo hm-hero__topo--lime" />
+        </div>
 
         <div className="hm-hero__stage">
           <div className="hm-hero__rig">
