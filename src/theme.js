@@ -3,12 +3,11 @@ import { createTheme } from '@mui/material/styles';
 /** 색상은 index.css 의 CSS 변수(컬러 팔레트 디자인 시스템)를 참조합니다. */
 const theme = createTheme({
   palette: {
-    primary: { main: '#4E8A4A', light: '#8FC57E', dark: '#2F5D3A' },
-    secondary: { main: '#1A1A1A' },
+    primary: { main: '#5f7a00', light: '#b4cc2e', dark: '#3f5200' },
+    secondary: { main: '#282c20' },
   },
   typography: {
-    fontFamily:
-      '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif',
+    fontFamily: 'var(--font-sans)',
     h1: { fontWeight: 800 },
     h2: { fontWeight: 700 },
     h3: { fontWeight: 700 },

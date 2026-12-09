@@ -11,6 +11,8 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         {/* 홈의 About Me 섹션으로 스크롤 */}
         <Route path="/about" element={<HomePage />} />
+        {/* 홈의 Skills 섹션으로 스크롤 */}
+        <Route path="/skills" element={<HomePage />} />
         {/* 홈의 Projects 섹션으로 스크롤 */}
         <Route path="/projects" element={<HomePage />} />
         {/* 홈의 Contact 섹션으로 스크롤 */}

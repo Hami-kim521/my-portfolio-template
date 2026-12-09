@@ -1,34 +1,43 @@
+import { useEffect, useState } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 
 import useActiveSection from '../../hooks/use-active-section';
+import { setScrollLocked } from '../../lib/smooth-scroll';
 import { HOME_PATHS } from '../../utils/home-paths';
 
-const TABS = [
-  { label: 'Home', to: '/' },
-  { label: 'About Me', to: '/about' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Contact', to: '/contact' },
+/** 메뉴 항목: 섹션 id 목록은 스크롤 위치에 맞춰 현재 메뉴를 표시하는 데 쓴다. */
+const MENU = [
+  { label: 'Home', to: '/', sections: ['hero', 'message', 'statement'] },
+  { label: 'About', to: '/about', sections: ['about-me', 'design-code'] },
+  { label: 'Skills', to: '/skills', sections: ['skill-tree'] },
+  { label: 'Projects', to: '/projects', sections: ['projects'] },
+  { label: 'Contact', to: '/contact', sections: ['contact'] },
 ];
+const SECTION_IDS = MENU.flatMap((item) => item.sections);
 
-
-/** 섹션 id -> 선택할 메뉴 (모두 메뉴가 있음) */
-const TAB_BY_SECTION = {
-  hero: '/',
-  'about-me': '/about',
-  'skill-tree': '/about',
-  projects: '/projects',
-  contact: '/contact',
-};
-const SECTION_IDS = Object.keys(TAB_BY_SECTION);
+/** 헤더 한가운데 작은 로고 마크 (HK 모노그램) */
+function LogoMark() {
+  return (
+    <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 6v24M7 18h10M17 6v24" />
+      <path d="M31 6 22 18l9 12" />
+    </svg>
+  );
+}
 
 /**
- * Header 컴포넌트 - 로고와 Home / About Me / Projects / Contact 탭 네비게이션
- * 메뉴를 누르면 해당 섹션으로 이동하고, 스크롤하면 지금 보는 섹션의 메뉴가 선택된다.
+ * 화면 위쪽(y=40) 아래에 있는 섹션의 data-theme 값을 찾아 돌려준다.
+ * 어두운 섹션 위에서는 헤더 글자색을 밝게 바꾸기 위해 쓴다.
+ */
+function readThemeUnderHeader() {
+  const elements = document.elementsFromPoint(window.innerWidth / 2, 40);
+  const themed = elements.find((element) => element.dataset?.theme);
+  return themed?.dataset.theme ?? 'light';
+}
+
+/**
+ * Header 컴포넌트 - 화면 위에 떠 있는 로고 / Contact 버튼 / 메뉴 버튼 + 전체 화면 메뉴
+ * 스크롤하면서 지나가는 섹션이 어두우면 헤더 색이 자동으로 바뀐다. (레퍼런스와 같은 동작)
  *
  * Example usage:
  * <Header />
@@ -37,80 +46,100 @@ export default function Header() {
   const { pathname } = useLocation();
   const isHome = HOME_PATHS.includes(pathname);
   const activeSectionId = useActiveSection(SECTION_IDS, isHome);
+  const [theme, setTheme] = useState('light');
+  const [isOpen, setIsOpen] = useState(false);
 
-  // 하위 경로(/projects/1)에서도 상위 탭을 선택 상태로 표시
-  const section = `/${pathname.split('/')[1]}`;
-  let current = TABS.some((tab) => tab.to === section) ? section : false;
-  // 홈에서는 지금 보고 있는 섹션을 따른다. (아직 모르면 주소 기준)
-  if (activeSectionId && activeSectionId in TAB_BY_SECTION) {
-    current = TAB_BY_SECTION[activeSectionId];
-  }
+  // 지나가는 섹션에 맞춰 헤더 색 결정 (스크롤마다 한 번만 계산)
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setTheme(readThemeUnderHeader());
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  // 메뉴가 열려 있는 동안 배경 스크롤 잠금, Esc 로 닫기
+  useEffect(() => {
+    setScrollLocked(isOpen);
+    if (!isOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      setScrollLocked(false);
+    };
+  }, [isOpen]);
+
+  const currentTo = MENU.find((item) => activeSectionId && item.sections.includes(activeSectionId))?.to;
+  const isDark = theme === 'dark';
 
   return (
-    <AppBar
-      position="sticky"
-      elevation={0}
-      sx={{
-        bgcolor: 'var(--color-bg-primary)',
-        color: 'var(--color-text-primary)',
-        borderTop: '2px solid var(--color-primary)',
-      }}
-    >
-      <Container maxWidth="md" sx={{ px: { xs: 2, md: 3 } }}>
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <Box
-            sx={{
-              py: 1.5,
-              // 모바일에서는 메뉴 4개가 한 줄에 들어가도록 로고를 숨긴다. (히어로에 이름이 크게 있음)
-              display: { xs: 'none', sm: 'block' },
-              fontSize: { xs: 17, sm: 20 },
-              fontWeight: 700,
-              color: 'var(--color-text-secondary)',
-            }}
-          >
-            My<Box component="span" sx={{ color: 'var(--color-primary)' }}>Portfolio</Box>
-          </Box>
+    <>
+      <header className={`hm-header${isDark ? ' is-dark' : ''}${isOpen ? ' is-open' : ''}`}>
+        <RouterLink className="hm-header__logo" to="/" aria-label="김하미 포트폴리오 홈" onClick={() => setIsOpen(false)}>
+          <span className="hm-header__logo-serif">Hami</span>
+          <span className="hm-header__logo-bold">Kim</span>
+        </RouterLink>
 
-          <Tabs
-            value={current}
-            aria-label="메인 메뉴"
-            slotProps={{ indicator: { sx: { display: 'none' } } }}
-            sx={{
-              width: { xs: '100%', sm: 'auto' },
-              '& .MuiTabs-flexContainer': { justifyContent: { xs: 'space-around', sm: 'flex-start' } },
-            }}
+        <span className="hm-header__mark" aria-hidden="true">
+          <LogoMark />
+        </span>
+
+        <div className="hm-header__actions">
+          <RouterLink className="hm-lime-button" to="/contact" onClick={() => setIsOpen(false)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            Contact
+          </RouterLink>
+          <button
+            type="button"
+            className="hm-menu-button"
+            aria-expanded={isOpen}
+            aria-controls="site-menu"
+            aria-label={isOpen ? '메뉴 닫기' : '메뉴 열기'}
+            onClick={() => setIsOpen((prev) => !prev)}
           >
-            {TABS.map(({ label, to }) => (
-              <Tab
-                key={to}
-                label={label}
-                value={to}
-                component={RouterLink}
-                aria-current={current === to ? 'location' : undefined}
+            <span className="hm-menu-button__bars" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <nav id="site-menu" className={`hm-menu${isOpen ? ' is-open' : ''}`} aria-label="메인 메뉴" aria-hidden={!isOpen}>
+        <div className="hm-topo hm-topo--dark" aria-hidden="true" />
+        <ul>
+          {MENU.map(({ label, to }, index) => (
+            <li key={to} style={{ '--i': index }}>
+              <RouterLink
                 to={to}
-                sx={{
-                  minWidth: 0,
-                  px: { xs: 0.875, sm: 2 },
-                  textTransform: 'none',
-                  fontSize: { xs: '0.875rem', sm: '1rem' },
-                  color: 'var(--color-text-primary)',
-                  fontWeight: 600,
-                  transition: 'color 0.15s ease-out',
-                  '&:hover': { color: 'var(--color-link-hover)' },
-                  '&.Mui-selected': { color: 'var(--color-link-hover)', fontWeight: 700 },
-                }}
-              />
-            ))}
-          </Tabs>
-        </Box>
-      </Container>
-    </AppBar>
+                tabIndex={isOpen ? 0 : -1}
+                aria-current={currentTo === to ? 'location' : undefined}
+                onClick={() => setIsOpen(false)}
+              >
+                <span className="hm-menu__index">{String(index + 1).padStart(2, '0')}</span>
+                {label}
+              </RouterLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   );
 }

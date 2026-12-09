@@ -1,35 +1,42 @@
-/* 컬러 팔레트 디자인 시스템: 크림 + 잉크 + 포레스트 그린 (타이거웍스 레퍼런스)
-   - 크림 #F3EDDE, 잉크 #1A1A1A 는 레퍼런스에서 측정한 값
-   - 그린 계열은 화면의 잎 이미지를 보고 잡은 근사값 */
+/* 컬러 팔레트 디자인 시스템: 올리브 + 페이퍼 + 라임 (Lando Norris 레퍼런스)
+   - 올리브 #282c20, 페이퍼 #f4f4ed, 라임 #d2ff00 은 레퍼런스에서 측정한 값
+   - 디자인이 고정 팔레트라서 OS 다크 모드에 따라 바뀌지 않는다. */
 :root {
-  /* 고정색 (라이트/다크 모드와 무관하게 유지) */
-  --color-ink: #1A1A1A;       /* 밝은 배경 위 글자 */
-  --color-cream: #F3EDDE;     /* 어두운/초록 배경 위 글자 */
-  --color-forest: #2F5D3A;    /* 히어로 등 강조 배경 */
-  --color-green-light: #9CCB86; /* 포레스트 배경 위 작은 강조 글자 */
+  /* 브랜드 고정색 */
+  --olive: #282c20;          /* 어두운 섹션 배경 / 밝은 배경 위 글자 */
+  --paper: #f4f4ed;          /* 밝은 섹션 배경 / 어두운 배경 위 글자 */
+  --snow: #fbfbf8;           /* 히어로 배경 */
+  --lime: #d2ff00;           /* 버튼, 강조 */
+  --moss: #b4cc2e;           /* 어두운 배경 위 세리프 강조 글자 */
+  --black: #101010;          /* 스킬 섹션 배경 */
 
-  /* Accent: 링크 hover, 라인, 포커스 */
-  --color-primary: #4E8A4A;
-  --color-primary-light: #8FC57E;
-  --color-primary-dark: #2F5D3A;
+  --color-ink: #282c20;
+  --color-cream: #f4f4ed;
+  --color-forest: #282c20;
+  --color-green-light: #b4cc2e;
 
-  --color-secondary: #1A1A1A;
-  --color-accent: #4E8A4A;
+  /* Accent: 링크 hover, 라인, 포커스 (밝은 배경에서 읽히는 어두운 라임) */
+  --color-primary: #5f7a00;
+  --color-primary-light: #b4cc2e;
+  --color-primary-dark: #3f5200;
+
+  --color-secondary: #282c20;
+  --color-accent: #5f7a00;
 
   /* Background Colors */
-  --color-bg-primary: #F3EDDE;
-  --color-bg-secondary: #EAE3CF;
+  --color-bg-primary: #f4f4ed;
+  --color-bg-secondary: #e9e9dc;
 
   /* Text Colors */
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #1A1A1A;
-  --color-text-muted: #6B675C;
+  --color-text-primary: #282c20;
+  --color-text-secondary: #282c20;
+  --color-text-muted: #66695c;
 
   /* Border Colors */
-  --color-border: #D8D0BA;
+  --color-border: #d3d4c3;
 
-  /* Warm Colors (Contact 섹션, hover/선택 배경) */
-  --color-warm-bg: #E4EBD3;
+  /* Warm Colors (hover/선택 배경) */
+  --color-warm-bg: #eef5c9;
   --color-accent-yellow: #FFB938;
 
   /* 방명록 메모지 색상 */
@@ -43,53 +50,21 @@
   --color-note-8: #FFEFA8;
 
   /* Interactive Colors */
-  --color-button-primary: #1A1A1A;
-  --color-button-hover: #3A3A38;
-  --color-button-text: #F3EDDE;
-  --color-link: #1A1A1A;
-  --color-link-hover: #2F5D3A;
+  --color-button-primary: #282c20;
+  --color-button-hover: #3d4330;
+  --color-button-text: #f4f4ed;
+  --color-link: #282c20;
+  --color-link-hover: #5f7a00;
 
-  /* 모션: 들어올 때 쓰는 강한 ease-out 곡선 (animate 스킬 기준) */
+  /* 폰트: 한글은 Pretendard, 영문 제목은 Mona Sans / Playfair Display */
+  --font-sans: 'Mona Sans Variable', 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-serif: 'Playfair Display', 'Pretendard Variable', Georgia, serif;
+
+  /* 모션: 들어올 때 쓰는 강한 ease-out 곡선 */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #8FC57E;
-    --color-primary-light: #A9D79A;
-    --color-primary-dark: #6FAE60;
-
-    --color-secondary: #F3EDDE;
-
-    --color-bg-primary: #151513;
-    --color-bg-secondary: #1E1E1B;
-
-    --color-text-primary: #F3EDDE;
-    --color-text-secondary: #FFFFFF;
-    --color-text-muted: #A5A196;
-
-    --color-border: #34342F;
-
-    --color-warm-bg: #1F2A1F;
-    --color-accent-yellow: #FFC857;
-
-    --color-note-1: #3A3220;
-    --color-note-2: #3D2A1E;
-    --color-note-3: #36291C;
-    --color-note-4: #3B3523;
-    --color-note-5: #3E2A27;
-    --color-note-6: #45331C;
-    --color-note-7: #382F22;
-    --color-note-8: #403818;
-
-    --color-button-primary: #F3EDDE;
-    --color-button-hover: #FFFFFF;
-    --color-button-text: #1A1A1A;
-    --color-link: #F3EDDE;
-    --color-link-hover: #8FC57E;
-  }
+  color-scheme: light;
 }
 
 @media (prefers-contrast: more) {
@@ -111,8 +86,7 @@ html, body {
   min-height: 100vh;
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
-    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Root 앱 컨테이너 설정 */
@@ -146,3 +120,21 @@ html, body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* 화면에는 보이지 않고 스크린 리더만 읽는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lenis(부드러운 스크롤) 권장 설정 */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
