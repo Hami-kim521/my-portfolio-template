@@ -1,23 +1,20 @@
-import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 
 import useGuestbook from '../../hooks/use-guestbook';
 import ContactInfo from './contact-info';
-import GuestbookFan from './guestbook-fan';
 import GuestbookForm from './guestbook-form';
 import GuestbookList from './guestbook-list';
 import LineReveal from '../ui/line-reveal';
 
 /**
- * ContactSection 컴포넌트 - Contact 섹션 (방명록 부채꼴 카드 + 연락처 + 작성 폼)
- * 레퍼런스의 "What's up on socials" 섹션처럼 카드를 부채꼴로 펼쳐 보여 준다.
+ * ContactSection 컴포넌트 - Contact 섹션 (연락처 + 방명록 작성 폼 + 포스트잇 메모 보드)
+ * 방명록은 기존 컨셉대로 메모지를 붙여 놓은 롤링페이퍼 보드로 보여 준다.
  *
  * Example usage:
  * <ContactSection />
  */
 export default function ContactSection() {
   const { entries, isLoading, hasMore, errorMessage, loadMore, addEntry } = useGuestbook();
-  const [isListOpen, setIsListOpen] = useState(false);
 
   return (
     <section id="contact" className="hm-contact" data-theme="light" aria-labelledby="contact-title">
@@ -26,14 +23,11 @@ export default function ContactSection() {
           <LineReveal>Guestbook</LineReveal>
         </p>
         <h2 id="contact-title" className="hm-title">
-          <span className="hm-title__bold">What&rsquo;s up</span>
-          <span className="hm-title__serif">on the guestbook</span>
+          <span className="hm-title__bold">Leave a note</span>
+          <span className="hm-title__serif">on the wall</span>
         </h2>
-        <p className="hm-contact__lead">좋은 이야기를 나눌 준비가 되어 있어요. 편하게 말을 걸어주세요.</p>
+        <p className="hm-contact__lead">좋은 이야기를 나눌 준비가 되어 있어요. 편하게 메모를 붙여주세요.</p>
       </header>
-
-      {errorMessage && <Alert severity="error" sx={{ maxWidth: 560, mx: 'auto', mb: 2 }}>{errorMessage}</Alert>}
-      {!isLoading && <GuestbookFan entries={entries} />}
 
       <div className="hm-contact__panel">
         <ContactInfo />
@@ -41,15 +35,10 @@ export default function ContactSection() {
         <GuestbookForm onSubmit={addEntry} />
       </div>
 
-      <div className="hm-contact__all">
-        <button type="button" className="hm-pill-button" onClick={() => setIsListOpen((prev) => !prev)} aria-expanded={isListOpen}>
-          {isListOpen ? '메모 목록 접기' : '모든 메모 펼쳐 보기'}
-        </button>
-        {isListOpen && (
-          <div className="hm-contact__list-wrap">
-            <GuestbookList entries={entries} isLoading={isLoading} hasMore={hasMore} onLoadMore={loadMore} />
-          </div>
-        )}
+      {errorMessage && <Alert severity="error" sx={{ maxWidth: 760, mx: 'auto', mt: 4 }}>{errorMessage}</Alert>}
+
+      <div className="hm-contact__board">
+        <GuestbookList entries={entries} isLoading={isLoading} hasMore={hasMore} onLoadMore={loadMore} />
       </div>
     </section>
   );
