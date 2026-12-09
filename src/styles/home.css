@@ -54,6 +54,11 @@
 }
 
 /* 프로젝트 + 연락처 묶음: 위쪽이 스킬 섹션의 곡선 아래로 8svh 들어간다. */
+/* 어두운 블록의 곡선 아래로 8svh 들어가 이어진다. */
+.hm-light--first {
+  margin-top: -8svh;
+}
+
 .hm-light--curve {
   z-index: 4;
   margin-top: -8svh;
@@ -606,7 +611,7 @@
   z-index: 2;
   margin-top: -40svh;
   overflow: hidden;
-  border-radius: 28px 28px 0 0;
+  border-radius: 50% 50% 50% 50% / 8svh 8svh 8svh 8svh;
   background: var(--olive);
 }
 
@@ -761,7 +766,7 @@
   width: max-content;
   height: 100%;
   margin: 0;
-  padding: 0 10vw 0 8vw;
+  padding: 8svh 10vw 0 6vw;
   list-style: none;
   will-change: transform;
 }
@@ -781,9 +786,27 @@
 .hm-story__item.is-info { translate: none; }
 
 .hm-story__item.is-intro {
-  min-width: 34vw;
-  gap: 18px;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 2vw;
   --title-size: clamp(88px, 13vw, 220px);
+}
+
+/* 전신 일러스트: 화면 바닥에 앉아 있고, 오른쪽에 제목이 놓인다. */
+.hm-story__figure {
+  display: block;
+  height: min(86svh, 880px);
+  width: auto;
+  margin-bottom: -1svh;
+}
+
+.hm-story__intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: center;
+  padding-bottom: 6svh;
 }
 
 .hm-story__hint {
@@ -797,20 +820,32 @@
   color: var(--olive);
 }
 
+/* 투명 컷아웃: 상반신은 화면 바닥에서 올라오고, 하반신은 위에서 내려오고, 전신은 바닥에 앉는다. */
+.hm-story__item.is-photo,
+.hm-story__item.is-pos-0.is-photo,
+.hm-story__item.is-pos-1.is-photo,
+.hm-story__item.is-pos-2.is-photo {
+  translate: none;
+  justify-content: flex-end;
+}
+
+.hm-story__item.is-photo:has(.is-lower) {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.hm-story__item.is-photo:has(.is-lower) .hm-story__caption {
+  margin: 14px 0 0;
+}
+
 .hm-story__photo {
   display: block;
-  height: min(50svh, 470px);
   width: auto;
-  border-radius: 3px;
 }
 
-.hm-story__photo.is-wide {
-  height: min(44svh, 400px);
-}
-
-.hm-story__photo.is-mono {
-  filter: grayscale(1) sepia(0.35) hue-rotate(28deg) brightness(0.92);
-}
+.hm-story__photo.is-upper { height: min(66svh, 600px); }
+.hm-story__photo.is-lower { height: min(88svh, 820px); }
+.hm-story__photo.is-full { height: min(74svh, 680px); }
 
 .hm-story__quote {
   width: clamp(280px, 26vw, 400px);
@@ -898,23 +933,26 @@
   }
 
   .hm-story__item.is-intro {
-    min-width: 70vw;
     --title-size: clamp(72px, 22vw, 140px);
   }
 
-  .hm-story__photo { height: 340px; }
-  .hm-story__photo.is-wide { height: 300px; }
+  .hm-story__track { align-items: flex-end; padding-top: 0; }
+  .hm-story__item.is-intro { flex-direction: column; align-items: flex-start; }
+  .hm-story__figure { height: 58svh; }
+  .hm-story__photo.is-upper { height: 360px; }
+  .hm-story__photo.is-lower { height: 300px; }
+  .hm-story__photo.is-full { height: 400px; }
   .hm-story__quote { width: min(300px, 74vw); font-size: 22px; }
 }
 
 /* ---------- 5. DESIGN → CODE 듀오 ---------- */
 .hm-duo {
-  --iw: clamp(480px, 46vw, 740px);
+  --iw: clamp(440px, 42vw, 680px);
   z-index: 3;
   display: grid;
   place-items: center;
   min-height: 100svh;
-  padding: 14svh 24px;
+  padding: 14svh 24px 22svh;
   overflow: hidden;
   color: var(--olive);
 }
@@ -930,8 +968,8 @@
 
 /* 왼쪽: 손을 모은 모습이 화면 왼쪽 끝에서 보인다. */
 .hm-duo__crop.is-left img {
-  left: calc(5vw - var(--iw) * 0.46);
-  top: calc(80% - var(--iw) * 1.717 * 0.8);
+  left: calc(10vw - var(--iw) * 0.4);
+  top: 14svh;
 }
 
 /* 오른쪽: 옆얼굴 대신 정면 얼굴이 화면 오른쪽 끝에서 보인다. */
@@ -1008,8 +1046,9 @@
 .hm-skills {
   --notch-bg: var(--black);
   z-index: 5;
-  padding: 15svh clamp(16px, 2vw, 24px) 24svh;
-  border-radius: 0 0 50% 50% / 0 0 8svh 8svh;
+  margin-top: -8svh;
+  padding: 23svh clamp(16px, 2vw, 24px) 24svh;
+  border-radius: 50% 50% 50% 50% / 8svh 8svh 8svh 8svh;
   background: var(--black);
   color: var(--paper);
 }

@@ -7,11 +7,11 @@ import Signature from '../ui/signature';
 
 const BASE = import.meta.env.BASE_URL;
 
-/** 이야기 사이사이에 들어가는 사진 (캡션은 사진 위에 작게 표시) */
+/** 이야기 사이사이에 놓는 투명 컷아웃: 상반신 → 하반신 → 전신 순으로 몸이 이어진다. */
 const PHOTOS = [
-  { src: 'profile-face.webp', caption: 'First line of code', alt: '웃고 있는 김하미 일러스트', tone: '' },
-  { src: 'profile-hands.webp', caption: 'Making things', alt: '손을 모으고 앉아 있는 김하미 일러스트', tone: 'is-wide' },
-  { src: 'profile-stool.webp', caption: 'Off the clock', alt: '스툴에 앉아 쉬는 김하미 일러스트', tone: 'is-mono' },
+  { src: 'profile-upper.webp', caption: 'First line of code', alt: '웃고 있는 김하미의 상반신 일러스트', size: 'is-upper' },
+  { src: 'profile-lower.webp', caption: 'Making things', alt: '스툴에 앉아 손을 모은 김하미의 하반신 일러스트', size: 'is-lower' },
+  { src: 'profile-cutout.webp', caption: 'Off the clock', alt: '스툴에 앉아 있는 김하미의 전신 일러스트', size: 'is-full' },
 ];
 
 /**
@@ -87,16 +87,27 @@ export default function AboutMeSection() {
             if (item.type === 'intro') {
               return (
                 <li key={item.id} className="hm-story__item is-intro">
-                  <p className="hm-eyebrow">
-                    <LineReveal>Scroll to read</LineReveal>
-                  </p>
-                  <h2 id="about-me-title" className="hm-title">
-                    <span className="hm-title__serif">About</span>
-                    <span className="hm-title__bold">Me</span>
-                  </h2>
-                  <p className="hm-story__hint">
-                    {basicInfo.name}의 이야기 <span aria-hidden="true">→</span>
-                  </p>
+                  <img
+                    className="hm-story__figure"
+                    src={`${BASE}profile-cutout.webp`}
+                    alt="스툴에 앉아 미소 짓는 김하미의 전신 일러스트"
+                    width="1100"
+                    height="1889"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="hm-story__intro-text">
+                    <p className="hm-eyebrow">
+                      <LineReveal>Scroll to read</LineReveal>
+                    </p>
+                    <h2 id="about-me-title" className="hm-title">
+                      <span className="hm-title__serif">About</span>
+                      <span className="hm-title__bold">Me</span>
+                    </h2>
+                    <p className="hm-story__hint">
+                      {basicInfo.name}의 이야기 <span aria-hidden="true">→</span>
+                    </p>
+                  </div>
                 </li>
               );
             }
@@ -107,7 +118,7 @@ export default function AboutMeSection() {
                 <li key={item.id} className={`hm-story__item is-photo is-pos-${index % 3}`}>
                   <p className="hm-eyebrow hm-story__caption">{photo.caption}</p>
                   <img
-                    className={`hm-story__photo ${photo.tone}`}
+                    className={`hm-story__photo ${photo.size}`}
                     src={`${BASE}${photo.src}`}
                     alt={photo.alt}
                     loading="lazy"

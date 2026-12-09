@@ -44,7 +44,7 @@ export default function HomePage() {
         <StatementSection />
       </div>
       {/* 밝은 섹션들도 두 묶음으로 나눠 등고선 배경을 이어 준다. */}
-      <div className="hm-light">
+      <div className="hm-light hm-light--first">
         <div className="hm-topo" aria-hidden="true" />
         <AboutMeSection />
         <DuoSection />
