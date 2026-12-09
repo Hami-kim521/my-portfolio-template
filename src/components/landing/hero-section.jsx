@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
+import { createFluidPaint } from '../../lib/fluid-paint';
 import { prefersReducedMotion } from '../../lib/smooth-scroll';
 import LineReveal from '../ui/line-reveal';
 
@@ -22,7 +23,7 @@ const NOTCH_PATH =
 
 /**
  * HeroSection 컴포넌트 - 첫 화면 (레퍼런스 Lando Norris 히어로 구성)
- * 등고선 배경 위에 큰 인물 컷아웃, 마우스를 따라 회전하는 머리와 커서 reveal, 왼쪽 아래 노치 카드.
+ * 등고선 배경 위에 큰 인물 컷아웃, 마우스를 따라 회전하는 머리와 물감 커서, 왼쪽 아래 노치 카드.
  * 스크롤하면 인물이 천천히 확대되고, 다음 섹션이 위로 덮는다.
  *
  * Example usage:
@@ -61,24 +62,21 @@ export default function HeroSection() {
       // 마우스 인터랙션 (레퍼런스와 동일한 구조)
       // 1) 정규화한 마우스(-1~1)를 감쇠(damp)로 따라가며, 머리가 최대 약 4.3° 회전한다.
       // 2) 스크롤이 내려갈수록 상하 회전은 줄어든다. 가로 768px 이하에서는 상하 회전이 없다.
-      // 3) 커서가 지나간 자리에서 운동하는 모습(Off)이 드러난다. 빠르게 움직일수록 범위가 커진다.
+      // 3) 커서가 지나간 자리에 유체 시뮬레이션으로 물감이 번지고 사라진다. (lib/fluid-paint.js)
       // 4) 왼쪽 아래 카드에 올리면 운동하는 모습이 1.5초 expo.inOut로 전체가 나타나고 머리 움직임은 멈춘다.
       if (window.matchMedia('(pointer: fine)').matches) {
         const rig = q('.hm-hero__rig');
         const workout = q('.hm-hero__workout');
         const portrait = q('.hm-hero__portrait');
         const nowCard = q('.hm-hero__now');
-        const hero = q('.hm-hero');
+        const paint = createFluidPaint({ canvas: q('.hm-hero__paint'), patternUrl: `${BASE}topo-bands.png` });
         const MOVE_INTENSITY = 0.075 * (180 / Math.PI); // 레퍼런스 0.075rad ≈ 4.3°
-        const state = { tx: 0, ty: 0, x: 0, y: 0, cx: 0, cy: 0, px: 0, py: 0, pace: 0, reveal: 1, full: 0, scroll: 0 };
+        const state = { tx: 0, ty: 0, x: 0, y: 0, reveal: 1, full: 0, scroll: 0 };
         const damp = (from, to, lambda, dt) => from + (to - from) * (1 - Math.exp(-lambda * dt));
 
         const onMove = (event) => {
           state.tx = (event.clientX / window.innerWidth - 0.5) * 2;
           state.ty = (event.clientY / window.innerHeight - 0.5) * 2;
-          const rect = hero.getBoundingClientRect();
-          state.px = event.clientX - rect.left;
-          state.py = event.clientY - rect.top;
         };
 
         const onTick = (_time, deltaMs) => {
@@ -93,16 +91,7 @@ export default function HeroSection() {
           // 전체 reveal 중에는 기본 프로필이 사라진다.
           portrait.style.opacity = state.full > 0.001 ? String(1 - state.full) : '';
 
-          // 커서 reveal: 위치는 늦게 따라오고, 빠르게 움직일수록 커진다.
-          const dx = state.px - state.cx;
-          const dy = state.py - state.cy;
-          state.pace = damp(state.pace, Math.min(1, Math.hypot(dx, dy) / 120), 3, dt);
-          state.cx = damp(state.cx, state.px, 6, dt);
-          state.cy = damp(state.cy, state.py, 6, dt);
-          const radius = Math.max(state.pace * 360, state.full * window.innerWidth * 1.4);
-          workout.style.setProperty('--cx', `${state.cx.toFixed(1)}px`);
-          workout.style.setProperty('--cy', `${state.cy.toFixed(1)}px`);
-          workout.style.setProperty('--cr', `${radius.toFixed(1)}px`);
+          workout.style.setProperty('--cr', `${(state.full * window.innerWidth * 1.4).toFixed(1)}px`);
         };
 
         const onEnter = () => {
@@ -120,6 +109,7 @@ export default function HeroSection() {
         nowCard.addEventListener('mouseleave', onLeave);
         return () => {
           window.removeEventListener('pointermove', onMove);
+          paint?.destroy();
           gsap.ticker.remove(onTick);
           nowCard.removeEventListener('mouseenter', onEnter);
           nowCard.removeEventListener('mouseleave', onLeave);
@@ -141,6 +131,7 @@ export default function HeroSection() {
         </h1>
 
         <div className="hm-topo hm-hero__topo" aria-hidden="true" />
+        <canvas className="hm-hero__paint" aria-hidden="true" />
 
         <div className="hm-hero__stage">
           <div className="hm-hero__rig">
